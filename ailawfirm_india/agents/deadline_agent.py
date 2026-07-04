@@ -11,7 +11,7 @@ KNOWLEDGE_PROVENANCE.md).
 """
 
 import re
-from datetime import date, datetime, timedelta
+from datetime import date, timedelta
 
 
 _MONTHS = {
