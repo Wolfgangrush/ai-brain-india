@@ -43,11 +43,15 @@ def _load() -> dict:
         cleaned = []
         for m in data["matters"]:
             if isinstance(m, dict) and isinstance(m.get("name"), str):
-                cleaned.append({
-                    "name": m["name"],
-                    "note": m.get("note", "") if isinstance(m.get("note"), str) else "",
-                    "updated": m.get("updated", "") if isinstance(m.get("updated"), str) else "",
-                })
+                cleaned.append(
+                    {
+                        "name": m["name"],
+                        "note": m.get("note", "") if isinstance(m.get("note"), str) else "",
+                        "updated": m.get("updated", "")
+                        if isinstance(m.get("updated"), str)
+                        else "",
+                    }
+                )
         return {"matters": cleaned}
     except (OSError, ValueError):
         return {"matters": []}
@@ -87,7 +91,7 @@ def _split_name_note(rest: str) -> tuple:
         if idx != -1:
             name = rest[:idx].rstrip()
             if name:
-                note = "" if sep == "\n" else rest[idx + 1:].strip()
+                note = "" if sep == "\n" else rest[idx + 1 :].strip()
                 return name, note
     return rest, ""
 
@@ -99,7 +103,7 @@ def _try_extract_upsert(text: str) -> dict:
     for trig in _UPSERT_TRIGGERS:
         idx = lower.find(trig)
         if idx != -1:
-            rest = text[idx + len(trig):]
+            rest = text[idx + len(trig) :]
             break
     else:
         m = re.search(r"\bmatter\s*[:\-]\s*(.+)", text, re.IGNORECASE | re.DOTALL)
@@ -144,7 +148,8 @@ def _find_by_substring(needle: str, data: dict) -> dict:
 
 def _known_names(data: dict) -> list:
     return [
-        m["name"] for m in data.get("matters", [])
+        m["name"]
+        for m in data.get("matters", [])
         if isinstance(m, dict) and isinstance(m.get("name"), str)
     ]
 
@@ -163,8 +168,12 @@ def handle(payload: str) -> dict:
     # 1. LIST
     if any(t in lower for t in _LIST_TRIGGERS):
         matters = data.get("matters", [])
-        return {**base, "action": "list", "matters": matters,
-                "note": f"{len(matters)} matter(s) on file."}
+        return {
+            **base,
+            "action": "list",
+            "matters": matters,
+            "note": f"{len(matters)} matter(s) on file.",
+        }
 
     # 2. UPSERT
     if _is_upsert(text):
@@ -173,8 +182,10 @@ def handle(payload: str) -> dict:
             matters = data.setdefault("matters", [])
             saved = None
             for existing in matters:
-                if (isinstance(existing, dict)
-                        and existing.get("name", "").lower() == new["name"].lower()):
+                if (
+                    isinstance(existing, dict)
+                    and existing.get("name", "").lower() == new["name"].lower()
+                ):
                     existing["name"] = new["name"]
                     if new["note"]:
                         existing["note"] = new["note"]
@@ -185,8 +196,12 @@ def handle(payload: str) -> dict:
                 matters.append(new)
                 saved = new
             _save(data)
-            return {**base, "action": "upsert", "matter": saved,
-                    "note": f"Saved matter '{saved['name']}'."}
+            return {
+                **base,
+                "action": "upsert",
+                "matter": saved,
+                "note": f"Saved matter '{saved['name']}'.",
+            }
         # Upsert trigger matched but extraction failed → fall through.
         # (do NOT try lookup — it's almost certainly a malformed upsert.)
 
@@ -205,14 +220,28 @@ def handle(payload: str) -> dict:
             continue
         hit = _find_by_substring(query, data)
         if hit:
-            return {**base, "action": "lookup", "matter": hit,
-                    "note": f"Found matter '{hit['name']}'."}
-        return {**base, "action": "lookup", "matter": None,
-                "known": _known_names(data),
-                "note": f"No matter matches '{query}'. Known matters listed."}
+            return {
+                **base,
+                "action": "lookup",
+                "matter": hit,
+                "note": f"Found matter '{hit['name']}'.",
+            }
+        return {
+            **base,
+            "action": "lookup",
+            "matter": None,
+            "known": _known_names(data),
+            "note": f"No matter matches '{query}'. Known matters listed.",
+        }
 
     # 4. FALLBACK
-    return {**base, "action": "none", "matter": None,
-            "known": _known_names(data),
-            "note": ("No matter command recognised. Try 'list matters', "
-                     "'add matter <name> - <note>', or 'status of <name>'.")}
+    return {
+        **base,
+        "action": "none",
+        "matter": None,
+        "known": _known_names(data),
+        "note": (
+            "No matter command recognised. Try 'list matters', "
+            "'add matter <name> - <note>', or 'status of <name>'."
+        ),
+    }

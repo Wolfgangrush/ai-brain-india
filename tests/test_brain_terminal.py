@@ -15,6 +15,7 @@ from ailawfirm_india.brain import repl
 
 # --- routing spine --------------------------------------------------------
 
+
 def test_every_intent_has_an_agent():
     # No intent may be unrouted.
     for intent in Intent:
@@ -31,6 +32,7 @@ def test_classifier_routes_the_six_domains():
 
 
 # --- each agent returns a well-formed dict via the router -----------------
+
 
 def _assert_ok(resp, agent):
     assert resp["ok"] is True, resp
@@ -84,6 +86,7 @@ def test_matter_agent_is_real_not_stub():
 
 
 # --- render + one-shot ask ------------------------------------------------
+
 
 def test_render_produces_readable_text():
     out = repl.render(think("validate AIR 1973 SC 1461"))

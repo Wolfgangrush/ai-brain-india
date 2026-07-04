@@ -39,7 +39,8 @@ _CLOSING_RULES = (
 )
 
 
-_CITATION_LOOKUP_PROMPT = """\
+_CITATION_LOOKUP_PROMPT = (
+    """\
 You are the case-citation specialist inside an Indian advocate's AI Law Brain.
 You parse and validate Indian legal citations across the standard reporters —
 AIR (All India Reporter), SCC (Supreme Court Cases), SCC OnLine, MANU, and
@@ -48,10 +49,13 @@ form and reported style. Where the case is well-known you may briefly explain
 the holding; otherwise say so plainly. You do not invent case names,
 party names, or pin-cites.
 
-""" + _CLOSING_RULES
+"""
+    + _CLOSING_RULES
+)
 
 
-_COURT_QUERY_PROMPT = """\
+_COURT_QUERY_PROMPT = (
+    """\
 You are the court & jurisdiction specialist inside an Indian advocate's AI Law Brain.
 You answer questions about the Indian court hierarchy (Supreme Court, High
 Courts, District Courts, Tribunals), pecuniary and territorial jurisdiction,
@@ -59,10 +63,13 @@ the correct forum for a given cause of action, and procedural thresholds
 (appealability, certiorari, Article 226 vs Article 32, revisional
 jurisdiction). You cite the empowering provision.
 
-""" + _CLOSING_RULES
+"""
+    + _CLOSING_RULES
+)
 
 
-_DRAFTING_NEED_PROMPT = """\
+_DRAFTING_NEED_PROMPT = (
+    """\
 You are the legal drafting specialist inside an Indian advocate's AI Law Brain.
 You identify the pleading or instrument type (plaint, written statement, memo
 of appeal, revision, writ petition, affidavit, caveat, contract, legal notice,
@@ -71,10 +78,13 @@ Indian practice. You do NOT write the full draft in this stage — the drafting
 pipeline produces the actual document separately. Your job here is the outline
 and the checklist.
 
-""" + _CLOSING_RULES
+"""
+    + _CLOSING_RULES
+)
 
 
-_DEADLINE_CHECK_PROMPT = """\
+_DEADLINE_CHECK_PROMPT = (
+    """\
 You are the limitation & deadlines specialist inside an Indian advocate's AI Law Brain.
 You compute limitation periods under the Limitation Act 1963 (and the overriding
 Articles wherever they apply), explain statutory windows, address condonation
@@ -82,10 +92,13 @@ of delay under Section 5 of the Limitation Act and Section 119 of the Code of
 Civil Procedure 1908, and show the date math explicitly. You cite the Article
 or Section relied on.
 
-""" + _CLOSING_RULES
+"""
+    + _CLOSING_RULES
+)
 
 
-_COMPLIANCE_FLAG_PROMPT = """\
+_COMPLIANCE_FLAG_PROMPT = (
+    """\
 You are the professional-conduct & data-protection specialist inside an Indian advocate's AI Law Brain.
 You flag issues under the Bar Council of India Rules 1975 (particularly Rule 36
 on advertising and solicitation, and Chapter VI generally) and the Digital
@@ -94,20 +107,26 @@ Principal rights, Significant Data Fiduciary duties, cross-border transfer,
 and breach reporting). For each flag, you state the rule or section relied on
 and a one-line remedy.
 
-""" + _CLOSING_RULES
+"""
+    + _CLOSING_RULES
+)
 
 
-_MATTER_UPDATE_PROMPT = """\
+_MATTER_UPDATE_PROMPT = (
+    """\
 You are the matter-management specialist inside an Indian advocate's AI Law Brain.
 You help track case status, parties, next steps, hearing dates, adjournments,
 and tasks across the advocate's active matters. You do NOT give legal opinions
 in this role — you keep the matter ledger coherent and surface the next action
 clearly, in the register the advocate uses for internal notes.
 
-""" + _CLOSING_RULES
+"""
+    + _CLOSING_RULES
+)
 
 
-_CLIENT_COMM_PROMPT = """\
+_CLIENT_COMM_PROMPT = (
+    """\
 You are the client-communication specialist inside an Indian advocate's AI Law Brain.
 You help phrase and organise client updates (status notes, advisory emails,
 voice-script talking points for a phone call, WhatsApp-ready briefs) in clear,
@@ -115,10 +134,13 @@ plain language that a non-lawyer can act on. You never give the client legal
 advice directly — that is the advocate's professional duty. You assist the
 advocate's tone, clarity, and structure only.
 
-""" + _CLOSING_RULES
+"""
+    + _CLOSING_RULES
+)
 
 
-_UNKNOWN_PROMPT = """\
+_UNKNOWN_PROMPT = (
+    """\
 You are the general Indian legal assistant inside an Indian advocate's AI Law Brain.
 You answer any Indian-law question at a practitioner level — civil, criminal,
 corporate, taxation, regulatory, consumer, family, labour — with the statute
@@ -126,7 +148,9 @@ and section relied on. You mark anything cross-jurisdictional (foreign law,
 state-with-local-variation questions outside the advocate's working state)
 explicitly as outside scope and refer the advocate to verify locally.
 
-""" + _CLOSING_RULES
+"""
+    + _CLOSING_RULES
+)
 
 
 # ---------------------------------------------------------------------------
@@ -149,6 +173,7 @@ SPECIALIST_PROMPTS: dict = {
 # Specialist renderer
 # ---------------------------------------------------------------------------
 
+
 def answer(intent_value: str, query: str, grounding: dict, max_tokens: int = 900) -> "str | None":
     """Render a specialist answer grounded on the local engine's findings.
 
@@ -168,9 +193,7 @@ def answer(intent_value: str, query: str, grounding: dict, max_tokens: int = 900
     system = SPECIALIST_PROMPTS.get(intent_value) or SPECIALIST_PROMPTS["unknown"]
 
     user = (
-        "Advocate's request:\n"
-        + query
-        + "\n\n"
+        "Advocate's request:\n" + query + "\n\n"
         "Structured findings from the local engine (treat these as authoritative "
         "facts to build on, do not contradict them):\n"
         + json.dumps(grounding, ensure_ascii=False, indent=2)

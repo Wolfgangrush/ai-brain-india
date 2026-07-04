@@ -15,25 +15,37 @@ from datetime import date, timedelta
 
 
 _MONTHS = {
-    "jan": 1, "january": 1,
-    "feb": 2, "february": 2,
-    "mar": 3, "march": 3,
-    "apr": 4, "april": 4,
+    "jan": 1,
+    "january": 1,
+    "feb": 2,
+    "february": 2,
+    "mar": 3,
+    "march": 3,
+    "apr": 4,
+    "april": 4,
     "may": 5,
-    "jun": 6, "june": 6,
-    "jul": 7, "july": 7,
-    "aug": 8, "august": 8,
-    "sep": 9, "sept": 9, "september": 9,
-    "oct": 10, "october": 10,
-    "nov": 11, "november": 11,
-    "dec": 12, "december": 12,
+    "jun": 6,
+    "june": 6,
+    "jul": 7,
+    "july": 7,
+    "aug": 8,
+    "august": 8,
+    "sep": 9,
+    "sept": 9,
+    "september": 9,
+    "oct": 10,
+    "october": 10,
+    "nov": 11,
+    "november": 11,
+    "dec": 12,
+    "december": 12,
 }
 
 _DATE_PATTERNS = [
-    re.compile(r"\b(\d{1,2})[-/](\d{1,2})[-/](\d{4})\b"),                     # DD-MM-YYYY / DD/MM/YYYY
-    re.compile(r"\b(\d{4})-(\d{1,2})-(\d{1,2})\b"),                            # YYYY-MM-DD
-    re.compile(r"\b(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})\b"),                      # 12 Jan 2026
-    re.compile(r"\b([A-Za-z]+)\s+(\d{1,2})\s+(\d{4})\b"),                      # Jan 12 2026
+    re.compile(r"\b(\d{1,2})[-/](\d{1,2})[-/](\d{4})\b"),  # DD-MM-YYYY / DD/MM/YYYY
+    re.compile(r"\b(\d{4})-(\d{1,2})-(\d{1,2})\b"),  # YYYY-MM-DD
+    re.compile(r"\b(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})\b"),  # 12 Jan 2026
+    re.compile(r"\b([A-Za-z]+)\s+(\d{1,2})\s+(\d{4})\b"),  # Jan 12 2026
 ]
 
 
@@ -69,7 +81,7 @@ def _classify(text: str):
     """First-match keyword classifier. Returns (category_label, period_days, article)."""
     low = text.lower()
     if "appeal" in low and ("high court" in low or " hc" in low):
-        return ("Appeal to High Court", 90,  "Art 116/117 Limitation Act 1963")
+        return ("Appeal to High Court", 90, "Art 116/117 Limitation Act 1963")
     if "appeal" in low and ("district" in low or "lower" in low or "subordinate" in low):
         return ("Appeal to District/Lower Court", 30, "Art 116 Limitation Act 1963")
     if "review" in low:
@@ -81,10 +93,21 @@ def _classify(text: str):
     if "written statement" in low or " ws " in low:
         return ("Written Statement", 30, "Order VIII R1 CPC (extendable to 90)")
     if "cheque" in low or "138" in low or "ni act" in low:
-        return ("Cheque / NI Act s.138", 30, "Sec 142 NI Act 1881 (complaint window; NOT the Limitation Act)")
+        return (
+            "Cheque / NI Act s.138",
+            30,
+            "Sec 142 NI Act 1881 (complaint window; NOT the Limitation Act)",
+        )
     if "possession" in low or "immovable" in low:
         return ("Possession / Immovable Property", 4380, "Art 65 Limitation Act 1963 (12 years)")
-    if "suit" in low and ("money" in low or "loan" in low or "recovery" in low or "debt" in low or "contract" in low or "breach" in low):
+    if "suit" in low and (
+        "money" in low
+        or "loan" in low
+        or "recovery" in low
+        or "debt" in low
+        or "contract" in low
+        or "breach" in low
+    ):
         return ("Money/Contract Suit", 1095, "Art 55/113 Limitation Act 1963 (3 years)")
     return ("Residuary / unspecified", 1095, "Art 113 Limitation Act 1963 (residuary, 3 years)")
 
