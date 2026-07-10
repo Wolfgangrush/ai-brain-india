@@ -1,29 +1,43 @@
 #!/usr/bin/env python3
 """
-Brain — Give your AI a memory. No API key required.
+ailawfirm_india — Practice brain CLI for Indian advocates. Local-first.
 
-Two ways to ingest:
-  Projects:      brain mine ~/projects/my_app          (code, docs, notes)
-  Conversations: brain mine ~/chats/ --mode convos     (Claude, ChatGPT, Slack)
+The brain is a working second brain: a classifier routes each user query
+to one of seven specialist agents (citation, court, drafting, deadline,
+compliance, matter, drafting pipeline). The CLI is a thin front door.
 
-Same palace. Same search. Different ingest strategies.
+Commands (read):
+    reception                Boot the brain: greet, verify all specialists,
+                             load retrospective memory, show recap.
+    ask "<query>"            One-shot: route a single query to the right
+                             specialist and print the answer.
+    chat                     Interactive terminal session — keep asking; every
+                             line is routed for you.
+    recap                    Show the retrospective-memory recap of recent
+                             sessions.
+    wake-up [--wing NAME]    Show L0 (identity) + L1 (essential story) context.
+    search "<query>"         Semantic search against the palace (verbatim).
+    status                   Show drawer counts by wing/room in the palace.
+    mine <dir> [--mode ...]  Ingest files into the palace (projects or convos).
+    compress [--wing NAME]   Compress drawers using Entity-Aliasing Dialect.
 
-Commands:
-    brain init <dir>                  Detect rooms from folder structure
-    brain split <dir>                 Split concatenated mega-files into per-session files
-    brain mine <dir>                  Mine project files (default)
-    brain mine <dir> --mode convos    Mine conversation exports
-    brain search "query"              Find anything, exact words
-    brain wake-up                     Show L0 + L1 wake-up context
-    brain wake-up --wing my_app       Wake-up for a specific project
-    brain status                      Show what's been filed
+Commands (housekeeping):
+    init <dir>               Detect rooms + entities from your folder structure.
+    split <dir>              Split concatenated transcript mega-files.
+    update                   Pull the latest firm code from upstream.
+    lite [on|off]            Toggle lite mode (low-RAM Mac helper).
+    doctor                   Diagnose thermal/RAM state.
+    finalize <matter>        Batch-generate .docx for a matter folder.
+    connect-local [--yes]    One-command Ollama + Qwen3 local-AI setup.
 
 Examples:
-    brain init ~/projects/my_app
-    brain mine ~/projects/my_app
-    brain mine ~/chats/claude-sessions --mode convos
-    brain search "why did we switch to GraphQL"
-    brain search "pricing discussion" --wing my_app --room costs
+    ailawfirm-india reception
+    ailawfirm-india ask "validate AIR 1973 SC 1461"
+    ailawfirm-india ask "limitation for HC appeal, decree dated 12-01-2026"
+    ailawfirm-india chat
+    ailawfirm-india search "Bar Council Rule 36 risk"
+    ailawfirm-india mine ~/projects/my_app
+    ailawfirm-india mine ~/chats/claude-sessions --mode convos
 """
 
 import os
@@ -270,7 +284,7 @@ def cmd_compress(args):
     # Connect to palace
     try:
         client = chromadb.PersistentClient(path=palace_path)
-        col = client.get_collection("brain_drawers")
+        col = client.get_collection(BrainConfig().collection_name)
     except Exception:
         print(f"\n  No palace found at {palace_path}")
         print("  Run: brain init <dir> then brain mine <dir>")
@@ -330,7 +344,9 @@ def cmd_compress(args):
     # Store compressed versions (unless dry-run)
     if not args.dry_run:
         try:
-            comp_col = client.get_or_create_collection("brain_compressed")
+            comp_col = client.get_or_create_collection(
+                f"{BrainConfig().collection_name}_compressed"
+            )
             for doc_id, compressed, meta, stats in compressed_entries:
                 comp_meta = dict(meta)
                 comp_meta["compression_ratio"] = round(stats["ratio"], 1)
@@ -341,7 +357,7 @@ def cmd_compress(args):
                     metadatas=[comp_meta],
                 )
             print(
-                f"  Stored {len(compressed_entries)} compressed drawers in 'brain_compressed' collection."
+                f"  Stored {len(compressed_entries)} compressed drawers in '{BrainConfig().collection_name}_compressed' collection."
             )
         except Exception as e:
             print(f"  Error storing compressed drawers: {e}")
@@ -388,13 +404,13 @@ def cmd_recap(args):
 
 WELCOME_BANNER = r"""
 ═══════════════════════════════════════════════════════════════════
-  AI Brain for India Lawyers · v0.1.2
+  AI Brain for India Lawyers · 2.0.0
 
   🙏 चलिए शुरू करें, अधिवक्ता जी
   चला सुरू करूया, वकील साहेब
   Let's begin, Advocate.
 ═══════════════════════════════════════════════════════════════════
-  Built on MemPalace (MIT — github.com/brain/brain)
+  Built on MemPalace (MIT — github.com/MemPalace/mempalace)
   Published by Wolfgang_rush · ₹0 forever · your data stays here
   https://github.com/Wolfgangrush/ai-law-firm-india
 ═══════════════════════════════════════════════════════════════════
