@@ -32,6 +32,15 @@ Earlier the brain (classify → route → specialists) was not wired to the term
 Every specialist is **AI-backed** by whatever host you launch it under (Claude · GLM · Codex — it reads your `ANTHROPIC_*` environment), grounded on a deterministic engine so answers stay accurate. It runs under **any** host CLI — a `UserPromptSubmit` hook + `AGENTS.md` route every query through the brain instead of the model free-answering. Free public edition — no enterprise features.
 
 
+## Recent fixes
+
+A routine maintenance pass, since 2.0.0:
+
+- Unified the ChromaDB collection name across the MCP server and the CLI / search paths — drawers saved via the MCP server are now found by search.
+- Removed dead code left over from earlier iterations.
+- Consolidated duplicate stop-word lists into one shared module (`ailawfirm_india/stopwords.py`); a regression test (`tests/test_collection_consistency.py`) pins collection-name consistency so this can't silently regress.
+
+
 > ⚠️ **AI can make mistakes. Always verify the output.**
 >
 > This software generates assistive drafts and suggestions only. Every legal claim, citation, statute reference, procedural step, deadline calculation, and ground of relief must be independently verified by a qualified human practitioner before filing, advising a client, or relying on the output. The publisher accepts no liability for outputs used without verification.
@@ -152,11 +161,11 @@ You'll see a welcome banner. Type or ask anything:
 
 **Architecture — three pieces decide your privacy posture:**
 
-**(1) Local-only state.** Your matters, clients, drafts, notes, audit logs, calendar entries, and configuration live on your laptop in `~/.ailawfirm_india/`. Local SQLite + ChromaDB. The publisher operates zero infrastructure and cannot access this folder. MIT licensed source you can audit (`grep -ri "telemetry\|analytics\|requests.post\|urlopen" ailawfirm_india/`).
+**(1) Local-only state.** Your matters, clients, drafts, notes, audit logs, calendar entries, and configuration live on your laptop in `~/.ailawfirm-india/`. Local SQLite + ChromaDB. The publisher operates zero infrastructure and cannot access this folder. MIT licensed source you can audit (`grep -ri "telemetry\|analytics\|requests.post\|urlopen" ailawfirm_india/`).
 
 **(2) LLM backend — you choose.** The default `connect-local` command configures Ollama + Qwen3 to run the language model on your laptop (truly nothing leaves). If you opt into a cloud-LLM tier (DeepSeek / Claude / Gemini) for quality reasons, see the tier table above for cost + privacy trade-offs.
 
-**(3) Pseudonymisation Gateway — always-on for cloud mode.** When you configure a cloud-LLM provider in `~/.ailawfirm_india/config.json`, the internalised `PseudonymisationGateway` (source: `ailawfirm_india/pseudonymisation.py`) automatically substitutes real names, government IDs (Aadhaar · PAN · GSTIN · IFSC · ration card · driving licence · voter ID), contact identifiers (phone · email), and case references (Supreme Court · High Court · District Court · NCLT · DRT formats) with deterministic placeholders BEFORE the prompt leaves your machine. The placeholder ↔ original map lives in memory only (never written to disk; destroyed when the gateway goes out of scope). Cloud vendors see only the abstract structure of the matter; the user sees real values restored in the response.
+**(3) Pseudonymisation Gateway — always-on for cloud mode.** When you configure a cloud-LLM provider in `~/.ailawfirm-india/config.json`, the internalised `PseudonymisationGateway` (source: `ailawfirm_india/pseudonymisation.py`) automatically substitutes real names, government IDs (Aadhaar · PAN · GSTIN · IFSC · ration card · driving licence · voter ID), contact identifiers (phone · email), and case references (Supreme Court · High Court · District Court · NCLT · DRT formats) with deterministic placeholders BEFORE the prompt leaves your machine. The placeholder ↔ original map lives in memory only (never written to disk; destroyed when the gateway goes out of scope). Cloud vendors see only the abstract structure of the matter; the user sees real values restored in the response.
 
 **For actual client matters under attorney-client privilege** (Bharatiya Sakshya Adhiniyam 2023 Section 132 / Indian Evidence Act 1872 Section 126) → **prefer the Local Ollama tier**. If cloud mode is unavoidable for quality reasons, the Gateway sanitisation is your structural privacy primitive — but execute your client engagement letter's AI-disclosure clause first, and document the basis in your audit log.
 
@@ -244,9 +253,9 @@ Review the diff and merge what you want into your own `CLAUDE.md`.
 
 ---
 
-## 🔋 v0.1.2 — Thermal hygiene for low-RAM Macs
+## 🔋 Thermal hygiene for low-RAM Macs
 
-If you're on a fanless 8GB Mac (M1/M2 Air, base Mac mini) and notice the laptop getting hot, throttling, or shutting down during long drafting sessions, v0.1.2 adds three opt-in tools:
+If you're on a fanless 8GB Mac (M1/M2 Air, base Mac mini) and notice the laptop getting hot, throttling, or shutting down during long drafting sessions, these three opt-in tools help:
 
 | Command | What it does |
 |---|---|
@@ -270,9 +279,9 @@ Full walkthrough: [`docs/RUNNING_ON_LOW_RAM_MAC.md`](docs/RUNNING_ON_LOW_RAM_MAC
 
 
 
-- **v0.1.x** *(now)* — bootstrap: architecture, brain, 6 agents, 2 MCP tools, tri-language welcome banner, 10-language guides · **v0.1.2:** thermal-hygiene helpers (lite mode · finalize · doctor) for fanless 8GB Macs
-- **v0.2** *(next milestone)* — real statute text (DPDP Act 2023 · IT Act 2000 · CPC · CrPC/BNSS · IPC/BNS · Evidence/BSA · Contract Act · Limitation Act) · agent NL preprocessing · matter dashboard
-- **v0.3** *(following milestone)* — **firm mode** for multi-advocate chambers · role/permission · matter assignment · conflict-check · partner-billing
+- **v0.1.x** *(shipped)* — bootstrap: architecture, brain, 6 agents, 2 MCP tools, tri-language welcome banner, 10-language guides · thermal-hygiene helpers (lite mode · finalize · doctor) for fanless 8GB Macs
+- **v2.0** *(now)* — terminal brain wired up end-to-end: `reception` greets and verifies the six specialists, `ask "<question>"` routes a one-shot query, `chat` runs interactive routing, `recap` loads past-session memory
+- **v0.2** *(next milestone)* — real statute text (DPDP Act 2023 · IT Act 2000 · CPC · CrPC/BNSS · IPC/BNS · Evidence/BSA · Contract Act · Limitation Act) · agent NL preprocessing · matter dashboard · **firm mode** for multi-advocate chambers (role/permission · matter assignment · conflict-check · partner-billing)
 - **v0.4+** — Manupatra / SCC Online / IndianKanoon database lookup (where APIs permit) · calendar sync · cause-list scraping
 
 Six additional jurisdictions on the same architecture are now live: 🇸🇬 Singapore · 🇬🇧 UK · 🇦🇺 Australia · 🇦🇪 Dubai-DIFC · 🇪🇺 EU · 🇺🇸 USA — each as its own MIT-licensed repo.

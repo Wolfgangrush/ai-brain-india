@@ -63,22 +63,52 @@ def _no_palace():
 # ==================== READ TOOLS ====================
 
 
-def tool_status():
-    col = _get_collection()
-    if not col:
-        return _no_palace()
-    count = col.count()
+def _aggregate_metadata(col, wing=None):
+    """Fetch drawer metadata and tally wing/room counts.
+
+    Single source of truth for the metadata-aggregation loop used by
+    tool_status / tool_list_wings / tool_list_rooms / tool_get_taxonomy.
+    Returns (all_meta, wings, rooms, taxonomy):
+      - all_meta:    raw list of metadata dicts from the collection
+      - wings:       {wing: count} across the whole collection
+      - rooms:       {room: count} across the whole collection
+      - taxonomy:    {wing: {room: count}} nested map
+    Logs a warning on any DB error and returns empty aggregates so the
+    caller can distinguish "empty palace" (zero drawers) from "faulty
+    collection" (logged error).
+
+    Args:
+        col: open ChromaDB collection (must not be None).
+        wing: optional wing filter — restricts rooms/taxonomy to that wing.
+    """
+    all_meta = []
     wings = {}
     rooms = {}
+    taxonomy = {}
     try:
-        all_meta = col.get(include=["metadatas"])["metadatas"]
+        kwargs = {"include": ["metadatas"]}
+        if wing:
+            kwargs["where"] = {"wing": wing}
+        all_meta = col.get(**kwargs)["metadatas"]
         for m in all_meta:
             w = m.get("wing", "unknown")
             r = m.get("room", "unknown")
             wings[w] = wings.get(w, 0) + 1
             rooms[r] = rooms.get(r, 0) + 1
-    except Exception:
-        pass
+            if w not in taxonomy:
+                taxonomy[w] = {}
+            taxonomy[w][r] = taxonomy[w].get(r, 0) + 1
+    except Exception as exc:
+        logger.warning("metadata aggregation failed: %s", exc)
+    return all_meta, wings, rooms, taxonomy
+
+
+def tool_status():
+    col = _get_collection()
+    if not col:
+        return _no_palace()
+    count = col.count()
+    _, wings, rooms, _ = _aggregate_metadata(col)
     return {
         "total_drawers": count,
         "wings": wings,
@@ -126,14 +156,7 @@ def tool_list_wings():
     col = _get_collection()
     if not col:
         return _no_palace()
-    wings = {}
-    try:
-        all_meta = col.get(include=["metadatas"])["metadatas"]
-        for m in all_meta:
-            w = m.get("wing", "unknown")
-            wings[w] = wings.get(w, 0) + 1
-    except Exception:
-        pass
+    _, wings, _, _ = _aggregate_metadata(col)
     return {"wings": wings}
 
 
@@ -141,17 +164,7 @@ def tool_list_rooms(wing: str = None):
     col = _get_collection()
     if not col:
         return _no_palace()
-    rooms = {}
-    try:
-        kwargs = {"include": ["metadatas"]}
-        if wing:
-            kwargs["where"] = {"wing": wing}
-        all_meta = col.get(**kwargs)["metadatas"]
-        for m in all_meta:
-            r = m.get("room", "unknown")
-            rooms[r] = rooms.get(r, 0) + 1
-    except Exception:
-        pass
+    _, _, rooms, _ = _aggregate_metadata(col, wing=wing)
     return {"wing": wing or "all", "rooms": rooms}
 
 
@@ -159,17 +172,7 @@ def tool_get_taxonomy():
     col = _get_collection()
     if not col:
         return _no_palace()
-    taxonomy = {}
-    try:
-        all_meta = col.get(include=["metadatas"])["metadatas"]
-        for m in all_meta:
-            w = m.get("wing", "unknown")
-            r = m.get("room", "unknown")
-            if w not in taxonomy:
-                taxonomy[w] = {}
-            taxonomy[w][r] = taxonomy[w].get(r, 0) + 1
-    except Exception:
-        pass
+    _, _, _, taxonomy = _aggregate_metadata(col)
     return {"taxonomy": taxonomy}
 
 
