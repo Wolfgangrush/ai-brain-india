@@ -48,7 +48,7 @@ Copy-paste செய்ய முடிந்தால், நீங்கள்
 Terminal (Mac) அல்லது PowerShell (Windows) திறந்து paste செய்யுங்கள்:
 
 ```
-pip install git+https://github.com/Wolfgangrush/ai-law-firm-india.git
+pip install git+https://github.com/Wolfgangrush/ai-brain-india.git
 ```
 
 ### Step 3 — AI brain இணைப்பு

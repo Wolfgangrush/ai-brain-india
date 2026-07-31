@@ -30,7 +30,7 @@ If you're a solo advocate (or anyone) who reads any of these languages natively 
 
 ### Easiest — open an Issue
 
-1. Go to https://github.com/Wolfgangrush/ai-law-firm-india/issues
+1. Go to https://github.com/Wolfgangrush/ai-brain-india/issues
 2. Click "New Issue"
 3. Title: `[translation-fix] <language> — <brief description>`
 4. Body: paste the line(s) that need fixing + suggest a better version
@@ -122,7 +122,7 @@ Your one PR could save another solo advocate's first 30 minutes from feeling lik
 
 ## Contact
 
-- **Issues:** https://github.com/Wolfgangrush/ai-law-firm-india/issues
+- **Issues:** https://github.com/Wolfgangrush/ai-brain-india/issues
 - **Email (for translation contributions you'd rather not submit publicly):** Open an issue with `[translation-private]` label, we'll exchange contact details there.
 
 `धन्यवाद · धन्यवाद · ধন্যবাদ · நன்றி · ధన్యవాదాలు · આભાર · ಧನ್ಯವಾದಗಳು · നന്ദി · ਧੰਨਵਾਦ · ଧନ୍ୟବାଦ · Thank you.` 🙏

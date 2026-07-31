@@ -52,7 +52,7 @@ The Receptionist is the only one you talk to. The Receptionist talks to the othe
 After Python is installed, open Terminal (Mac) or PowerShell (Windows) and paste:
 
 ```
-pip install git+https://github.com/Wolfgangrush/ai-law-firm-india.git
+pip install git+https://github.com/Wolfgangrush/ai-brain-india.git
 ```
 
 Wait for it to finish (1-2 minutes). It will download about 200 MB. You only do this ONCE.
@@ -135,7 +135,7 @@ Back this up with: `cp -R ~/.ailawfirm-india ~/Dropbox/ailawfirm-india-backup` (
 ## 🆘 If something breaks
 
 1. **First check:** is your AI model working? Run `ailawfirm-india doctor` (v0.2). For v0.1, check your API key in `~/.ailawfirm-india/config.json`.
-2. **Second check:** GitHub issues at https://github.com/Wolfgangrush/ai-law-firm-india/issues
+2. **Second check:** GitHub issues at https://github.com/Wolfgangrush/ai-brain-india/issues
 3. **For peer help:** Indian Lawyers / Wolfgang_rush LinkedIn community (announced in the launch post).
 
 This is v0.1 — bootstrap version. v0.2 (real statute text) and v0.3 (firm mode for multi-advocate practices) are coming.

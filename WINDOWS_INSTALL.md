@@ -39,14 +39,14 @@ You should see something like `Python 3.13.1`. If you see "command not found" â€
 
 In PowerShell, paste this and press Enter:
 ```
-pip install git+https://github.com/Wolfgangrush/ai-law-firm-india.git
+pip install git+https://github.com/Wolfgangrush/ai-brain-india.git
 ```
 
 Wait 1-2 minutes. You'll see lots of text scrolling. When it's done you'll see your `PS C:\Users\YourName>` prompt back.
 
 **If you see an error like "pip not recognized":**
 ```
-python -m pip install git+https://github.com/Wolfgangrush/ai-law-firm-india.git
+python -m pip install git+https://github.com/Wolfgangrush/ai-brain-india.git
 ```
 (adding `python -m` in front)
 
@@ -163,7 +163,7 @@ Add Python Scripts to PATH:
 ### "ssl certificate" errors
 You're probably behind a corporate firewall. Try:
 ```
-pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org git+https://github.com/Wolfgangrush/ai-law-firm-india.git
+pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org git+https://github.com/Wolfgangrush/ai-brain-india.git
 ```
 
 ### Antivirus blocks Python
@@ -184,4 +184,4 @@ Some antivirus tools (Avast, McAfee) block pip installs of unknown packages. Tem
 
 Go to [GETTING_STARTED.md](GETTING_STARTED.md) for your first 30-minute tour of the tool.
 
-If something doesn't work, file an issue at: https://github.com/Wolfgangrush/ai-law-firm-india/issues
+If something doesn't work, file an issue at: https://github.com/Wolfgangrush/ai-brain-india/issues

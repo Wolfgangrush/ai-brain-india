@@ -4,7 +4,7 @@
 
 If you discover a security vulnerability in AI Brain — India, please report it via one of:
 
-1. **GitHub Security Advisories** (preferred) at: https://github.com/Wolfgangrush/ai-law-firm-india/security/advisories/new
+1. **GitHub Security Advisories** (preferred) at: https://github.com/Wolfgangrush/ai-brain-india/security/advisories/new
 
 2. **Private email** to: advrushikeshravindramahajan@gmail.com
 

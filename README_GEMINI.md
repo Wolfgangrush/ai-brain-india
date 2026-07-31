@@ -271,7 +271,7 @@ The publisher (Wolfgang_rush · Rushikesh R. Mahajan):
 
 ## 📞 Support
 
-- **Issues with this Gemini port:** open an issue at https://github.com/Wolfgangrush/ai-law-firm-india/issues with `[gemini-port]` label
+- **Issues with this Gemini port:** open an issue at https://github.com/Wolfgangrush/ai-brain-india/issues with `[gemini-port]` label
 - **Issues with Gemini CLI itself:** that's a Google product · see [Gemini CLI GitHub](https://github.com/google-gemini/gemini-cli) (or whichever upstream is current)
 - **Issues with the Python backbone:** the same as the main repo
 

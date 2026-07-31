@@ -44,7 +44,7 @@
 ### Step 2 — एका command मध्ये install
 
 ```
-pip install git+https://github.com/Wolfgangrush/ai-law-firm-india.git
+pip install git+https://github.com/Wolfgangrush/ai-brain-india.git
 ```
 
 ### Step 3 — AI brain जोडा
@@ -89,7 +89,7 @@ Backup: हे folder USB / Dropbox / OneDrive ला copy करा.
 
 ## 🆘 अडकलात तर
 
-- GitHub issues: https://github.com/Wolfgangrush/ai-law-firm-india/issues
+- GitHub issues: https://github.com/Wolfgangrush/ai-brain-india/issues
 - LinkedIn community: Wolfgang_rush page
 
 ## 🙏 Credits

@@ -48,7 +48,7 @@
 Terminal (Mac) କିମ୍ବା PowerShell (Windows) ଖୋଲି paste କରନ୍ତୁ:
 
 ```
-pip install git+https://github.com/Wolfgangrush/ai-law-firm-india.git
+pip install git+https://github.com/Wolfgangrush/ai-brain-india.git
 ```
 
 ### Step 3 — AI brain ସଂଯୋଗ

@@ -17,7 +17,7 @@ A free terminal-based practice OS for Indian solo advocates. Your laptop becomes
 ### 2. The tool itself
 Open Terminal (Mac) or PowerShell (Windows):
 ```
-pip install git+https://github.com/Wolfgangrush/ai-law-firm-india.git
+pip install git+https://github.com/Wolfgangrush/ai-brain-india.git
 ```
 
 ### 3. An AI brain (pick ONE)
@@ -60,11 +60,11 @@ Back this up to a USB drive or cloud-sync folder. That's your entire practice in
 
 ## Need more
 
-- **Full guide (English):** https://github.com/Wolfgangrush/ai-law-firm-india/blob/main/GETTING_STARTED.md
-- **हिन्दी:** https://github.com/Wolfgangrush/ai-law-firm-india/blob/main/GETTING_STARTED_HINDI.md
-- **मराठी:** https://github.com/Wolfgangrush/ai-law-firm-india/blob/main/GETTING_STARTED_MARATHI.md
-- **Privacy details:** https://github.com/Wolfgangrush/ai-law-firm-india/blob/main/MODEL_SETUP.md
-- **Issues / questions:** https://github.com/Wolfgangrush/ai-law-firm-india/issues
+- **Full guide (English):** https://github.com/Wolfgangrush/ai-brain-india/blob/main/GETTING_STARTED.md
+- **हिन्दी:** https://github.com/Wolfgangrush/ai-brain-india/blob/main/GETTING_STARTED_HINDI.md
+- **मराठी:** https://github.com/Wolfgangrush/ai-brain-india/blob/main/GETTING_STARTED_MARATHI.md
+- **Privacy details:** https://github.com/Wolfgangrush/ai-brain-india/blob/main/MODEL_SETUP.md
+- **Issues / questions:** https://github.com/Wolfgangrush/ai-brain-india/issues
 
 ---
 

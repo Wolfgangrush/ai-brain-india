@@ -48,7 +48,7 @@ from pathlib import Path
 from .config import BrainConfig
 
 # Upstream repo for `ailawfirm-india update` — substituted per firm at package level.
-REPO_URL = "git+https://github.com/Wolfgangrush/ai-law-firm-india.git"
+REPO_URL = "git+https://github.com/Wolfgangrush/ai-brain-india.git"
 
 
 def cmd_update(args):
@@ -412,7 +412,7 @@ WELCOME_BANNER = r"""
 ═══════════════════════════════════════════════════════════════════
   Built on MemPalace (MIT — github.com/MemPalace/mempalace)
   Published by Wolfgang_rush · ₹0 forever · your data stays here
-  https://github.com/Wolfgangrush/ai-law-firm-india
+  https://github.com/Wolfgangrush/ai-brain-india
 ═══════════════════════════════════════════════════════════════════
 """
 

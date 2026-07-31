@@ -116,7 +116,7 @@ The big firms have armies of associates to check citations, manage matters, draf
 ### Step 2 — Install Python (one-time) + the tool
 
 ```bash
-pip install git+https://github.com/Wolfgangrush/ai-law-firm-india.git
+pip install git+https://github.com/Wolfgangrush/ai-brain-india.git
 ```
 
 ### Step 3 — Connect an AI brain
@@ -204,7 +204,7 @@ When a new version of AI Brain — India is published, you pull it in with **one
 ailawfirm-india update
 ```
 
-Under the hood this runs `pip install --upgrade git+https://github.com/Wolfgangrush/ai-law-firm-india.git`. After it finishes, restart any open `ailawfirm-india` session so the new skills + prompts load.
+Under the hood this runs `pip install --upgrade git+https://github.com/Wolfgangrush/ai-brain-india.git`. After it finishes, restart any open `ailawfirm-india` session so the new skills + prompts load.
 
 ### Path 2 — Inside Claude Code
 
@@ -360,7 +360,7 @@ Ships AS-IS without warranty. MIT licensed.
 
 ## 📞 Support
 
-- **Issues / bugs:** https://github.com/Wolfgangrush/ai-law-firm-india/issues
+- **Issues / bugs:** https://github.com/Wolfgangrush/ai-brain-india/issues
 - **Translation help:** [TRANSLATION_HELP_WANTED.md](TRANSLATION_HELP_WANTED.md)
 - **Want to add another jurisdiction?** Open an issue with `[country-request]` label.
 
