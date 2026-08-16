@@ -14,7 +14,7 @@
 
 # 🇮🇳 AI Brain for India Lawyers
 
-> **Free practice OS for every Indian solo advocate. Terminal-native. Local-first by default (Ollama + Qwen3 — nothing leaves your laptop). Cloud-LLM optional with the [Pseudonymisation Gateway](https://github.com/Wolfgangrush/pseudonymisation-gateway) sanitising PII before any prompt leaves the machine. Built by an Indian advocate, for Indian advocates.**
+> **Free practice OS for every Indian solo advocate. Terminal-native. Cloud-LLM behind the [Pseudonymisation Gateway](https://github.com/Wolfgangrush/pseudonymisation-gateway) sanitising PII before any prompt leaves the machine. Built by an Indian advocate, for Indian advocates.**
 
 **Version:** 2.0.0 · **License:** MIT · **Publisher:** [Wolfgang_rush](https://github.com/Wolfgangrush) · **Engine:** Built on [MemPalace](https://github.com/MemPalace/mempalace) (MIT)
 
@@ -123,9 +123,19 @@ pip install git+https://github.com/Wolfgangrush/ai-brain-india.git
 
 Three honest options — see [MODEL_SETUP.md](MODEL_SETUP.md) for the privacy table:
 
+
+> ### ⚠️ Local-model tier is NOT wired yet (2026-08-16)
+> The local Ollama tier described below is **not implemented in this release** — no code path
+> routes inference to Ollama, so nothing in this repository currently delivers the
+> "nothing leaves your laptop" position, and no regulatory duty here is satisfied by *absence of
+> transmission* today. The **cloud path and its pseudonymisation gateway are real** (wired on
+> every egress, covered by tests). Assume every AI answer is cloud-processed until this notice is
+> removed. See `MODEL_SETUP.md`.
+
+
 | Choice | Cost | Privacy | Best for |
 |---|---|---|---|
-| 🥇 **Local Ollama + Qwen3** | ₹0 forever | 🟢 Perfect — nothing leaves your laptop · DPDP Section 8 not triggered (no transmission) | **Client matters · attorney-client privilege (BSA 2023 Section 132 / IEA 1872 Section 126) · DPDP-sensitive work · use this tier when zero cross-border data flow is required** |
+| 🚧 **Local Ollama + Qwen3** | ₹0 forever | ⛔ **NOT WIRED YET** — this tier is not implemented in this release; no duty is satisfied by absence of transmission today | *(planned — next milestone)* |
 | 🥈 **DeepSeek API** | ~₹80-200/mo | ⚠️ Pseudonymisation Gateway sanitises Aadhaar/PAN/GSTIN/IFSC + names before transmission, but DeepSeek is China-based; opt-out of training mandatory; verify your matter doesn't touch DPDP "Children's Data" / "Disabled Persons' Data" categories before invoking | Non-client work · drafting templates · study |
 | 🥉 **Claude / Gemini API** | ~₹1500-5000/mo | 🟢 Strong (enterprise privacy default-ON) — Gateway sanitises before transmission · supports DPDP Section 8(5) reasonable-security-safeguards posture | Heavy daily users with executed vendor data-processing terms. Gateway sanitisation supports your Section 8(5) safeguard duty but does NOT discharge your DPDP Section 5-7 consent + lawful-basis duties as Data Fiduciary. |
 
