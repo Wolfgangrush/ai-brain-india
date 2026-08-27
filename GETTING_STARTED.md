@@ -74,7 +74,7 @@ See [MODEL_SETUP.md](MODEL_SETUP.md) for the exact setup steps for each.
 ### Step 4 — Your first interaction
 
 ```
-ailawfirm-india
+aibrain-india
 ```
 
 You'll see this:
@@ -106,7 +106,7 @@ The Receptionist (brain) figures out what you need and routes to the right speci
 
 **What we guarantee (the tool itself):**
 - Your matters, clients, drafts, and notes stay on your laptop. They are NEVER uploaded to any cloud by this tool.
-- All data is in a folder you control: `~/.ailawfirm-india/` (Mac) or `C:\Users\<you>\.ailawfirm-india\` (Windows).
+- All data is in a folder you control: `~/.aibrain-india/` (Mac) or `C:\Users\<you>\.aibrain-india\` (Windows).
 - You can copy this folder to a USB drive and have a complete backup of your practice in 5 seconds.
 - Source code is MIT licensed — you can read every line, audit anything, modify anything.
 
@@ -124,17 +124,17 @@ The Receptionist (brain) figures out what you need and routes to the right speci
 After install, the tool creates:
 
 ```
-~/.ailawfirm-india/                     ← Your data home
+~/.aibrain-india/                     ← Your data home
 ├── palace/                             ← All matter / client / citation memory
 ├── config.json                         ← Your settings (which AI model, etc.)
 └── people_map.json                     ← Optional alias system for clients/parties
 ```
 
-Back this up with: `cp -R ~/.ailawfirm-india ~/Dropbox/ailawfirm-india-backup` (Mac/Linux) or use Windows File Explorer to copy `C:\Users\<you>\.ailawfirm-india\` to OneDrive/Dropbox.
+Back this up with: `cp -R ~/.aibrain-india ~/Dropbox/aibrain-india-backup` (Mac/Linux) or use Windows File Explorer to copy `C:\Users\<you>\.aibrain-india\` to OneDrive/Dropbox.
 
 ## 🆘 If something breaks
 
-1. **First check:** is your AI model working? Run `ailawfirm-india doctor` (v0.2). For v0.1, check your API key in `~/.ailawfirm-india/config.json`.
+1. **First check:** is your AI model working? Run `aibrain-india doctor` (v0.2). For v0.1, check your API key in `~/.aibrain-india/config.json`.
 2. **Second check:** GitHub issues at https://github.com/Wolfgangrush/ai-brain-india/issues
 3. **For peer help:** Indian Lawyers / Wolfgang_rush LinkedIn community (announced in the launch post).
 

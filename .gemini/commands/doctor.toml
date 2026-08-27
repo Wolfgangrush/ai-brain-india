@@ -13,7 +13,7 @@ You are diagnosing the firm's runtime environment to help the advocate understan
 
 ## Step 1 — Run the diagnostic
 
-!{ailawfirm-india doctor}
+!{aibrain-india doctor}
 
 ## Step 2 — Interpret the output for the advocate
 
@@ -28,7 +28,7 @@ Translate any concerning signals into plain advice:
 
 - Charger on battery + heavy drafting session → tell advocate to plug in
 - pandoc MISSING → tell advocate to run `brew install pandoc` (macOS) or `sudo apt-get install -y pandoc` (Linux)
-- High memory pressure + lite mode OFF → suggest `ailawfirm-india lite on`
+- High memory pressure + lite mode OFF → suggest `aibrain-india lite on`
 - Lite mode ON + no recent finalize → remind advocate to batch-generate at session end
 
 ## Step 3 — Offer next steps

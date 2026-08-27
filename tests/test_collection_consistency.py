@@ -8,8 +8,8 @@ write path and the read path resolve the SAME collection.
 
 import chromadb
 
-from ailawfirm_india import mcp_server, searcher
-from ailawfirm_india.config import BrainConfig
+from aibrain_india import mcp_server, searcher
+from aibrain_india.config import BrainConfig
 
 
 def test_write_and_read_paths_agree_on_collection_name():
@@ -52,7 +52,7 @@ def test_drawer_written_by_config_collection_is_findable_by_search(tmp_path):
 
 def test_common_stopwords_preserved_in_shared_set():
     """Guard the stopword dedup: words present in the original sets must survive the union."""
-    from ailawfirm_india.stopwords import STOPWORDS
+    from aibrain_india.stopwords import STOPWORDS
 
     for word in ("the", "and", "like", "very", "also", "only", "no", "every"):
         assert word in STOPWORDS, f"stopword {word!r} was lost in the shared-set merge"

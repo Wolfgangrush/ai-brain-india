@@ -32,13 +32,13 @@ AI Brain — India is **local-first** software. Specifically:
 
 **(1) The codebase contains zero telemetry.** Verify this independently:
 ```bash
-grep -rE "telemetry|analytics|tracking|posthog|mixpanel|segment|amplitude|google-analytics|datadog|sentry|requests.post|urlopen" ailawfirm_india/
+grep -rE "telemetry|analytics|tracking|posthog|mixpanel|segment|amplitude|google-analytics|datadog|sentry|requests.post|urlopen" aibrain_india/
 ```
 The above command will return only legitimate cloud-AI calls (user-initiated, routed direct to the user's chosen vendor).
 
 **(2) The publisher operates no server.** There is no AI Brain India API. There is no AI Brain India cloud service. There is no AI Brain India database. The publisher's only infrastructure is the public GitHub repository.
 
-**(3) Storage is on the user's device.** Matter data, citation cache, calendar entries, configuration, and all other persistent state live on the user's local filesystem under `~/.ailawfirm-india/`. The publisher has no access to this folder.
+**(3) Storage is on the user's device.** Matter data, citation cache, calendar entries, configuration, and all other persistent state live on the user's local filesystem under `~/.aibrain-india/`. The publisher has no access to this folder.
 
 **(4) Network calls are limited to:**
 - Package installation (PyPI download during `pip install`)
@@ -128,7 +128,7 @@ The user can independently verify zero-collection at any time:
 
 1. **Code grep:**
    ```bash
-   grep -rE "telemetry|analytics|posthog|mixpanel|segment|amplitude|google-analytics|datadog|sentry" ailawfirm_india/
+   grep -rE "telemetry|analytics|posthog|mixpanel|segment|amplitude|google-analytics|datadog|sentry" aibrain_india/
    ```
    Should return zero results.
 

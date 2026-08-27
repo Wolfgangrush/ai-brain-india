@@ -64,7 +64,7 @@ pip install git+https://github.com/Wolfgangrush/ai-brain-india.git
 ### Step 4 — ആദ്യ സംഭാഷണം
 
 ```
-ailawfirm-india
+aibrain-india
 ```
 
 ഇവ try ചെയ്യുക:
@@ -77,15 +77,15 @@ ailawfirm-india
 
 ## 🛡️ Privacy-യുടെ സത്യസന്ധമായ ഭാഗം
 
-**Tool സ്വയം:** എല്ലാ data നിങ്ങളുടെ laptop-ൽ `~/.ailawfirm-india/` folder-ൽ. ഏതെങ്കിലും cloud-ൽ upload ഇല്ല.
+**Tool സ്വയം:** എല്ലാ data നിങ്ങളുടെ laptop-ൽ `~/.aibrain-india/` folder-ൽ. ഏതെങ്കിലും cloud-ൽ upload ഇല്ല.
 
 **Cloud AI:** Cloud API ഉപയോഗിച്ചാൽ queries അവരുടെ servers-ൽ പോകും. യഥാർത്ഥ client രഹസ്യാത്മകതയ്ക്ക് **local Ollama** ഉപയോഗിക്കുക.
 
 ## 📁 Data എവിടെ താമസിക്കുന്നു
 
 ```
-~/.ailawfirm-india/                  ← Mac
-C:\Users\YourName\.ailawfirm-india\  ← Windows
+~/.aibrain-india/                  ← Mac
+C:\Users\YourName\.aibrain-india\  ← Windows
 ├── palace/                          ← എല്ലാ memory
 ├── config.json                      ← settings
 └── people_map.json                  ← optional aliases

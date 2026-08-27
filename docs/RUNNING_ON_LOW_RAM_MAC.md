@@ -39,7 +39,7 @@ Gmail and Google Drive web tabs also count — keep one open at a time when draf
 ### 4. Enable lite mode
 
 ```
-ailawfirm-india lite on
+aibrain-india lite on
 ```
 
 This is the firm-side fix. Details below.
@@ -69,7 +69,7 @@ If the firm would otherwise auto-start an MCP server process at session start, l
 When you finish drafting and want the `.docx` files (for filing in court or emailing to clients), run:
 
 ```
-ailawfirm-india finalize ~/Desktop/<your-firm>/<matter-folder>
+aibrain-india finalize ~/Desktop/<your-firm>/<matter-folder>
 ```
 
 This walks the matter folder, finds every `.md` file, and generates the paired `.docx` via `nice`'d pandoc — one batched CPU burst instead of dozens of per-keystroke spikes. Files that already have an up-to-date `.docx` are skipped.
@@ -83,7 +83,7 @@ You can pass `--max-cpu N` (informational) to remind yourself to keep load depri
 If the laptop feels hot or slow, run:
 
 ```
-ailawfirm-india doctor
+aibrain-india doctor
 ```
 
 You'll see:
@@ -125,7 +125,7 @@ Gemini users get the same behaviour via slash-commands:
 - `/doctor` — diagnose
 - `/finalize <matter>` — batch-generate `.docx`
 
-These mirror the `ailawfirm-india lite | doctor | finalize` CLI commands one-for-one. Per the publisher's cross-LLM parity policy, Claude skills and Gemini commands always ship in lockstep.
+These mirror the `aibrain-india lite | doctor | finalize` CLI commands one-for-one. Per the publisher's cross-LLM parity policy, Claude skills and Gemini commands always ship in lockstep.
 
 ---
 
@@ -134,7 +134,7 @@ These mirror the `ailawfirm-india lite | doctor | finalize` CLI commands one-for
 If you upgrade to a higher-RAM machine later or just want default behaviour back:
 
 ```
-ailawfirm-india lite off
+aibrain-india lite off
 ```
 
 Default per-draft `.md` + `.docx` pairing resumes immediately.
@@ -145,7 +145,7 @@ Default per-draft `.md` + `.docx` pairing resumes immediately.
 
 If you've enabled lite mode, plugged in the charger, closed browser tabs, and the laptop still shuts down during sessions — the bottleneck is not firm-side. Open an issue on the GitHub repository with:
 
-1. Output of `ailawfirm-india doctor` at the time of slowdown
+1. Output of `aibrain-india doctor` at the time of slowdown
 2. Approximate moment of shutdown (e.g., "during a long draft, ~15 min in")
 3. Activity Monitor screenshot if possible
 

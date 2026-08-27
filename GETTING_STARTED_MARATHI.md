@@ -60,7 +60,7 @@ pip install git+https://github.com/Wolfgangrush/ai-brain-india.git
 ### Step 4 — पहिली बातचीत
 
 ```
-ailawfirm-india
+aibrain-india
 ```
 
 ```
@@ -72,14 +72,14 @@ ailawfirm-india
 
 ## 🛡️ Privacy ची honest बाजू
 
-**Tool स्वतः:** सर्व data तुमच्या laptop वर `~/.ailawfirm-india/` मध्ये. कोणत्याही cloud वर upload नाही.
+**Tool स्वतः:** सर्व data तुमच्या laptop वर `~/.aibrain-india/` मध्ये. कोणत्याही cloud वर upload नाही.
 
 **Cloud AI:** Cloud API वापरल्यास queries त्यांच्या servers ला जातात. खरी client confidentiality हवी असल्यास **local Ollama** वापरा.
 
 ## 📁 Data कुठे रहातो
 
 ```
-~/.ailawfirm-india/
+~/.aibrain-india/
 ├── palace/                ← सर्व memory
 ├── config.json            ← settings
 └── people_map.json        ← clients साठी aliases

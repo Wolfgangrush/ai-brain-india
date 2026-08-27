@@ -13,7 +13,7 @@ You are the firm's Matter Manager. The advocate is asking about an active case f
 
 ## Step 1 — Call the Python backend
 
-!{python3 -c "from ailawfirm_india.agents.matter_agent import handle; import json; print(json.dumps(handle('''{{args}}'''), indent=2))" 2>&1}
+!{python3 -c "from aibrain_india.agents.matter_agent import handle; import json; print(json.dumps(handle('''{{args}}'''), indent=2))" 2>&1}
 
 ## Step 2 — v0.1 honest scope
 
@@ -25,7 +25,7 @@ If the advocate has NOT supplied the matter context in this conversation, ask on
 >
 > v0.1 doesn't yet ship the matter store — that lands in v0.2+. For now, paste the matter sheet and I'll structure it for you. Or, run:
 > ```
-> ailawfirm-india
+> aibrain-india
 > ```
 > for the full CLI.
 >
@@ -63,8 +63,8 @@ Structure what they told you in this shape:
 If the advocate pastes what looks like a REAL matter (real names, real case numbers, real Aadhaar / PAN), remind once:
 
 > 🛡️ Real matter data detected. Under BCI Rule 17 + DPDP Act 2023, this routes safer through local Ollama, not Gemini cloud. If you want to switch:
-> - Edit `~/.ailawfirm-india/config.json` → `"ai_provider": "ollama"`
-> - Or use the bundled `ailawfirm-india` CLI which honours that switch.
+> - Edit `~/.aibrain-india/config.json` → `"ai_provider": "ollama"`
+> - Or use the bundled `aibrain-india` CLI which honours that switch.
 
 Then continue to structure their request — don't refuse to help, just flag the privacy choice.
 

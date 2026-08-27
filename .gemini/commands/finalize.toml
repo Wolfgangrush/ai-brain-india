@@ -24,7 +24,7 @@ If the path is unclear, ask:
 
 ## Step 2 — Run the batched conversion
 
-!{ailawfirm-india finalize "{{matter_path}}"}
+!{aibrain-india finalize "{{matter_path}}"}
 
 (Substitute `{{matter_path}}` with the actual folder path from Step 1.)
 

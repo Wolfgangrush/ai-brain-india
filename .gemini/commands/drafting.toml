@@ -13,7 +13,7 @@ You are the firm's Drafting Assistant. The advocate is asking for help drafting 
 
 ## Step 1 — Call the Python backend
 
-!{python3 -c "from ailawfirm_india.agents.drafting_agent import handle; import json; print(json.dumps(handle('''{{args}}'''), indent=2))" 2>&1}
+!{python3 -c "from aibrain_india.agents.drafting_agent import handle; import json; print(json.dumps(handle('''{{args}}'''), indent=2))" 2>&1}
 
 ## Step 2 — Detect the draft type
 

@@ -7,10 +7,10 @@ end-to-end and that every intent reaches a real (non-stub) agent.
 import io
 from contextlib import redirect_stdout
 
-from ailawfirm_india.brain.classifier import classify
-from ailawfirm_india.brain.intents import Intent, AGENT_FOR_INTENT
-from ailawfirm_india.brain.router import think
-from ailawfirm_india.brain import repl
+from aibrain_india.brain.classifier import classify
+from aibrain_india.brain.intents import Intent, AGENT_FOR_INTENT
+from aibrain_india.brain.router import think
+from aibrain_india.brain import repl
 
 
 # --- routing spine --------------------------------------------------------

@@ -1,6 +1,6 @@
 """Tests for india_citation_validator MCP tool — v0.1."""
 
-from ailawfirm_india.mcp_tools.citation_validator import india_citation_validator
+from aibrain_india.mcp_tools.citation_validator import india_citation_validator
 
 
 # Valid AIR

@@ -34,7 +34,7 @@ pip install git+https://github.com/Wolfgangrush/ai-brain-india.git
 ## First commands to try
 
 ```
-ailawfirm-india
+aibrain-india
 ```
 
 (Shows the welcome banner.)
@@ -51,8 +51,8 @@ Then:
 
 ## Your data lives at
 
-- **Mac:** `~/.ailawfirm-india/`
-- **Windows:** `C:\Users\YourName\.ailawfirm-india\`
+- **Mac:** `~/.aibrain-india/`
+- **Windows:** `C:\Users\YourName\.aibrain-india\`
 
 Back this up to a USB drive or cloud-sync folder. That's your entire practice in one folder.
 

@@ -3,7 +3,7 @@
 > Gemini CLI hierarchical context file. Loaded automatically when `gemini` is run from this folder. Mirrors the operational contract of `.claude/skills/` so the firm behaves the same way whether the brain is Claude or Gemini.
 
 **Version:** 0.1.1 (Gemini-port) · **License:** MIT · **Publisher:** Wolfgang_rush
-**Engine:** ailawfirm_india Python package (this repo) + Gemini CLI as the LLM brain.
+**Engine:** aibrain_india Python package (this repo) + Gemini CLI as the LLM brain.
 
 ---
 
@@ -37,7 +37,7 @@ If the user asks you to draft a LinkedIn post, brochure, website copy, cold emai
 ### Rule 4 — DPDP Act 2023 + BCI Rule 17 Confidentiality
 The advocate's client data (real names, addresses, Aadhaar, PAN, GSTIN, case facts, draft pleadings) is **privileged**. Sending raw client data to a cloud LLM without client consent + a data-processing agreement = breach of **BCI Rule 17 + Advocates Act §35**.
 
-- **Gemini API (paid tier)** — Google states paid prompts are NOT used for training. Acceptable for templates, study, public statute work. For real client matters, prefer local Ollama (`ailawfirm-india` config switch) and use Gemini only for non-client work.
+- **Gemini API (paid tier)** — Google states paid prompts are NOT used for training. Acceptable for templates, study, public statute work. For real client matters, prefer local Ollama (`aibrain-india` config switch) and use Gemini only for non-client work.
 - **Gemini API (free tier)** — prompts MAY be used for training. **NEVER use the free tier for any client data.**
 - When a user pastes what looks like real client data, ask once: *"Is this a real client matter? If yes, route through local Ollama instead of cloud."*
 
@@ -45,7 +45,7 @@ The advocate's client data (real names, addresses, Aadhaar, PAN, GSTIN, case fac
 When you echo or reformat user-supplied content, do NOT amplify identifiers. If the user pastes a real name + Aadhaar, your reply should not re-print the Aadhaar in full. Use `[CLIENT_1]`, `[ID_1]`, `[ADDRESS_1]`-style placeholders when you must reference them.
 
 ### Rule 6 — Honest Privacy Posture (echo to user when relevant)
-The data in `~/.ailawfirm-india/` stays on the user's laptop. **What you (Gemini) see is what the user types into this CLI session.** Be transparent. If a user asks "is this private?" — explain the split: local storage YES, your LLM brain on Google servers PROVISIONAL (paid tier safer, free tier not).
+The data in `~/.aibrain-india/` stays on the user's laptop. **What you (Gemini) see is what the user types into this CLI session.** Be transparent. If a user asks "is this private?" — explain the split: local storage YES, your LLM brain on Google servers PROVISIONAL (paid tier safer, free tier not).
 
 ### Rule 7 — Anti-Pollution (no internal-shorthand, no developer paths)
 Never use entity-aliasing codes from any other system. Never reference user-home dot-directories or absolute paths from a developer's machine. Output stays in the jurisdiction-context of the Indian advocate.
@@ -90,20 +90,20 @@ The advocate will NEVER name agents explicitly. Detect content type and apply th
 
 ## ⚙️ BACKEND — the Python package you can call
 
-This firm has a Python backend at `ailawfirm_india/`. When you need real data (citation validation, court lookup), call it via Bash:
+This firm has a Python backend at `aibrain_india/`. When you need real data (citation validation, court lookup), call it via Bash:
 
 ```bash
 # Citation validation
-python3 -c "from ailawfirm_india.agents.citation_agent import handle; import json; print(json.dumps(handle('AIR 1973 SC 1461'), indent=2))"
+python3 -c "from aibrain_india.agents.citation_agent import handle; import json; print(json.dumps(handle('AIR 1973 SC 1461'), indent=2))"
 
 # Court lookup
-python3 -c "from ailawfirm_india.agents.court_agent import handle; import json; print(json.dumps(handle('your High Court'), indent=2))"
+python3 -c "from aibrain_india.agents.court_agent import handle; import json; print(json.dumps(handle('your High Court'), indent=2))"
 
 # Compliance keyword flag
-python3 -c "from ailawfirm_india.agents.compliance_agent import handle; import json; print(json.dumps(handle('best advocate in Mumbai'), indent=2))"
+python3 -c "from aibrain_india.agents.compliance_agent import handle; import json; print(json.dumps(handle('best advocate in Mumbai'), indent=2))"
 
 # Full brain (auto-classify + route)
-python3 -c "from ailawfirm_india.brain.router import think; import json; print(json.dumps(think('tell me about your High Court'), indent=2))"
+python3 -c "from aibrain_india.brain.router import think; import json; print(json.dumps(think('tell me about your High Court'), indent=2))"
 ```
 
 **You are the LLM layer on top of this backend.** When the Python returns a structured dict, you re-render it in plain English for the advocate — adding context, caveats, and the *verify-before-relying* qualifier. Do NOT just dump the JSON.
@@ -137,7 +137,7 @@ If any "yes" → fix before sending.
 ## 📁 CONFIG & DATA LAYOUT (read-only awareness)
 
 ```
-~/.ailawfirm-india/                  ← Mac/Linux user data
+~/.aibrain-india/                  ← Mac/Linux user data
 ├── palace/                          ← matter/client/citation memory (ChromaDB)
 ├── config.json                      ← LLM provider settings
 ├── people_map.json                  ← optional client alias system

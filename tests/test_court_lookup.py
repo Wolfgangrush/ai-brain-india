@@ -1,6 +1,6 @@
 """Tests for india_court_lookup MCP tool — v0.1."""
 
-from ailawfirm_india.mcp_tools.court_lookup import india_court_lookup
+from aibrain_india.mcp_tools.court_lookup import india_court_lookup
 
 
 def test_lookup_supreme_court_exact():

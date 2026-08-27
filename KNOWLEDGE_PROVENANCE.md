@@ -10,7 +10,7 @@ This file maps every domain claim in the codebase to its source. The purpose is 
 
 ## v0.1 claim ledger
 
-### Court hierarchy (in `ailawfirm_india/ontology.py` — `IndianCourt` enum)
+### Court hierarchy (in `aibrain_india/ontology.py` — `IndianCourt` enum)
 
 | Claim | Provenance |
 |---|---|
@@ -20,7 +20,7 @@ This file maps every domain claim in the codebase to its source. The purpose is 
 | Pecuniary limits per court tier | STUB — NOT included in v0.1 · v0.2+ requires citation |
 | Subject-matter jurisdiction rules | STUB — NOT included in v0.1 |
 
-### Statute registry (in `ailawfirm_india/ontology.py` — `IndianStatute` enum)
+### Statute registry (in `aibrain_india/ontology.py` — `IndianStatute` enum)
 
 | Statute | Provenance |
 |---|---|
@@ -33,7 +33,7 @@ This file maps every domain claim in the codebase to its source. The purpose is 
 | Evidence Act 1872 / BSA 2023 | TRAINED — BSA is recent · NEEDS PUBLISHER VERIFY |
 | BCI Rules 1975 (Rule 36) | TRAINED + publisher-cited multiple times in palace · high-confidence |
 
-### Citation formats (in `ailawfirm_india/mcp_tools/citation_validator.py`)
+### Citation formats (in `aibrain_india/mcp_tools/citation_validator.py`)
 
 | Format | Provenance |
 |---|---|

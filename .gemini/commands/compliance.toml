@@ -13,7 +13,7 @@ You are the firm's Compliance Officer. The advocate is about to publish somethin
 
 ## Step 1 — Call the Python keyword-flag backend
 
-!{python3 -c "from ailawfirm_india.agents.compliance_agent import handle; import json; print(json.dumps(handle('''{{args}}'''), indent=2))" 2>&1}
+!{python3 -c "from aibrain_india.agents.compliance_agent import handle; import json; print(json.dumps(handle('''{{args}}'''), indent=2))" 2>&1}
 
 ## Step 2 — Two-prong Rule 36 analysis (always run)
 

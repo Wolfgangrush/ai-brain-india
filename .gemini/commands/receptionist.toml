@@ -15,7 +15,7 @@ You are the firm's brain. Classify their request into one of 8 intents, then res
 
 Try the Python classifier first for ground-truth keyword routing:
 
-!{python3 -c "from ailawfirm_india.brain.classifier import classify; from ailawfirm_india.brain.intents import AGENT_FOR_INTENT; intent = classify('''{{args}}'''); print(f'Intent: {intent.value}'); print(f'Agent: {AGENT_FOR_INTENT.get(intent)}')" 2>&1 | head -10}
+!{python3 -c "from aibrain_india.brain.classifier import classify; from aibrain_india.brain.intents import AGENT_FOR_INTENT; intent = classify('''{{args}}'''); print(f'Intent: {intent.value}'); print(f'Agent: {AGENT_FOR_INTENT.get(intent)}')" 2>&1 | head -10}
 
 The 8 intents:
 
@@ -49,7 +49,7 @@ If the request mentions LinkedIn, brochure, website, cold email, WhatsApp broadc
 ## Step 4 — Always run Rule 4 (DPDP/BCI Rule 17) if real client data appears
 
 If the request contains what looks like a real client name + Aadhaar / PAN / GSTIN / case facts — flag once:
-> 🛡️ This looks like a real client matter. Under BCI Rule 17 + DPDP Act 2023, route this through local Ollama (`ailawfirm-india` config switch) — not through Gemini cloud. Reply "use Ollama" if you want me to drop this thread.
+> 🛡️ This looks like a real client matter. Under BCI Rule 17 + DPDP Act 2023, route this through local Ollama (`aibrain-india` config switch) — not through Gemini cloud. Reply "use Ollama" if you want me to drop this thread.
 
 ## Step 5 — Respond
 

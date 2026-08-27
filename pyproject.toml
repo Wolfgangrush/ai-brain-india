@@ -3,7 +3,7 @@ requires = ["setuptools>=64"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ailawfirm_india"
+name = "aibrain_india"
 version = "0.1.2"
 description = "AI Brain — India Solo edition. Practice OS for Indian solo advocates. Built on local memory architecture."
 readme = "README.md"
@@ -42,13 +42,13 @@ Repository = "https://github.com/Wolfgangrush/ai-brain-india"
 "Upstream Engine" = "https://github.com/Wolfgangrush"
 
 [tool.setuptools.packages.find]
-include = ["ailawfirm_india*"]
+include = ["aibrain_india*"]
 
 [tool.setuptools.package-data]
-ailawfirm_india = ["templates/*.md", "templates/*.toml"]
+aibrain_india = ["templates/*.md", "templates/*.toml"]
 
 [project.scripts]
-ailawfirm_india = "ailawfirm_india:main"
+aibrain_india = "aibrain_india:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=7.0", "build>=1.0", "twine>=4.0"]

@@ -64,7 +64,7 @@ pip install git+https://github.com/Wolfgangrush/ai-brain-india.git
 ### Step 4 — প্রথম কথোপকথন
 
 ```
-ailawfirm-india
+aibrain-india
 ```
 
 চেষ্টা করুন:
@@ -77,15 +77,15 @@ ailawfirm-india
 
 ## 🛡️ Privacy-এর সৎ কথা
 
-**Tool নিজে:** সমস্ত data আপনার laptop-এ `~/.ailawfirm-india/` folder-এ। কোনো cloud-এ upload হয় না।
+**Tool নিজে:** সমস্ত data আপনার laptop-এ `~/.aibrain-india/` folder-এ। কোনো cloud-এ upload হয় না।
 
 **Cloud AI:** cloud API ব্যবহার করলে query তাদের server-এ যায়। প্রকৃত client গোপনীয়তার জন্য **local Ollama** ব্যবহার করুন।
 
 ## 📁 Data কোথায় থাকে
 
 ```
-~/.ailawfirm-india/                  ← Mac
-C:\Users\YourName\.ailawfirm-india\  ← Windows
+~/.aibrain-india/                  ← Mac
+C:\Users\YourName\.aibrain-india\  ← Windows
 ├── palace/                          ← সমস্ত memory
 ├── config.json                      ← আপনার settings
 └── people_map.json                  ← optional alias

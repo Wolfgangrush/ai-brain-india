@@ -29,13 +29,13 @@ Scan conversation for accidental client identifiers (Aadhaar = 12-digit number �
 
 ## Step 3 — If both passes clean, write session summary
 
-!{mkdir -p ~/.ailawfirm-india/sessions && echo "Session directory ready"}
+!{mkdir -p ~/.aibrain-india/sessions && echo "Session directory ready"}
 
 Compose the session summary and write it:
 
-!{TIMESTAMP=$(date +"%Y-%m-%d_%H%M") && SESSION_FILE="$HOME/.ailawfirm-india/sessions/session_${TIMESTAMP}_gemini.md" && echo "Will write to: $SESSION_FILE"}
+!{TIMESTAMP=$(date +"%Y-%m-%d_%H%M") && SESSION_FILE="$HOME/.aibrain-india/sessions/session_${TIMESTAMP}_gemini.md" && echo "Will write to: $SESSION_FILE"}
 
-Use the Write tool to save a markdown file in `~/.ailawfirm-india/sessions/` with this shape:
+Use the Write tool to save a markdown file in `~/.aibrain-india/sessions/` with this shape:
 
 ```markdown
 # Session — YYYY-MM-DD HH:MM (Gemini brain)
@@ -66,7 +66,7 @@ Use the Write tool to save a markdown file in `~/.ailawfirm-india/sessions/` wit
 **Domains touched:** [list]
 **Leak-check:** ✅ PASS / ❌ BLOCKED
 
-[If PASS: "Session learning saved to ~/.ailawfirm-india/sessions/. Firm knowledge base updated."]
+[If PASS: "Session learning saved to ~/.aibrain-india/sessions/. Firm knowledge base updated."]
 [If BLOCKED: "Leak detected. Session NOT saved. Review flagged content above before re-running /retrospective."]
 ```
 

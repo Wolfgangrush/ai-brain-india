@@ -38,7 +38,7 @@ A routine maintenance pass, since 2.0.0:
 
 - Unified the ChromaDB collection name across the MCP server and the CLI / search paths — drawers saved via the MCP server are now found by search.
 - Removed dead code left over from earlier iterations.
-- Consolidated duplicate stop-word lists into one shared module (`ailawfirm_india/stopwords.py`); a regression test (`tests/test_collection_consistency.py`) pins collection-name consistency so this can't silently regress.
+- Consolidated duplicate stop-word lists into one shared module (`aibrain_india/stopwords.py`); a regression test (`tests/test_collection_consistency.py`) pins collection-name consistency so this can't silently regress.
 
 
 > ⚠️ **AI can make mistakes. Always verify the output.**
@@ -143,17 +143,17 @@ Three honest options — see [MODEL_SETUP.md](MODEL_SETUP.md) for the privacy ta
 
 **▶ Quickstart — the commands that now work:**
 ```bash
-python3 -m ailawfirm_india reception                 # turn it on: greeting + systems check + memory
-python3 -m ailawfirm_india ask "validate a case citation"
-python3 -m ailawfirm_india ask "which court has jurisdiction over my matter"
-python3 -m ailawfirm_india chat                      # interactive — type anything, it routes for you
-python3 -m ailawfirm_india recap                     # what you did last time
+python3 -m aibrain_india reception                 # turn it on: greeting + systems check + memory
+python3 -m aibrain_india ask "validate a case citation"
+python3 -m aibrain_india ask "which court has jurisdiction over my matter"
+python3 -m aibrain_india chat                      # interactive — type anything, it routes for you
+python3 -m aibrain_india recap                     # what you did last time
 ```
 Inside a host CLI (Claude / GLM / Codex) opened in this folder, just say **"turn it on"** — the receptionist greets you, Advocate, and routes everything through the brain.
 
 
 ```bash
-ailawfirm-india
+aibrain-india
 ```
 
 You'll see a welcome banner. Type or ask anything:
@@ -171,11 +171,11 @@ You'll see a welcome banner. Type or ask anything:
 
 **Architecture — three pieces decide your privacy posture:**
 
-**(1) Local-only state.** Your matters, clients, drafts, notes, audit logs, calendar entries, and configuration live on your laptop in `~/.ailawfirm-india/`. Local SQLite + ChromaDB. The publisher operates zero infrastructure and cannot access this folder. MIT licensed source you can audit (`grep -ri "telemetry\|analytics\|requests.post\|urlopen" ailawfirm_india/`).
+**(1) Local-only state.** Your matters, clients, drafts, notes, audit logs, calendar entries, and configuration live on your laptop in `~/.aibrain-india/`. Local SQLite + ChromaDB. The publisher operates zero infrastructure and cannot access this folder. MIT licensed source you can audit (`grep -ri "telemetry\|analytics\|requests.post\|urlopen" aibrain_india/`).
 
 **(2) LLM backend — you choose.** The default `connect-local` command configures Ollama + Qwen3 to run the language model on your laptop (truly nothing leaves). If you opt into a cloud-LLM tier (DeepSeek / Claude / Gemini) for quality reasons, see the tier table above for cost + privacy trade-offs.
 
-**(3) Pseudonymisation Gateway — always-on for cloud mode.** When you configure a cloud-LLM provider in `~/.ailawfirm-india/config.json`, the internalised `PseudonymisationGateway` (source: `ailawfirm_india/pseudonymisation.py`) automatically substitutes real names, government IDs (Aadhaar · PAN · GSTIN · IFSC · ration card · driving licence · voter ID), contact identifiers (phone · email), and case references (Supreme Court · High Court · District Court · NCLT · DRT formats) with deterministic placeholders BEFORE the prompt leaves your machine. The placeholder ↔ original map lives in memory only (never written to disk; destroyed when the gateway goes out of scope). Cloud vendors see only the abstract structure of the matter; the user sees real values restored in the response.
+**(3) Pseudonymisation Gateway — always-on for cloud mode.** When you configure a cloud-LLM provider in `~/.aibrain-india/config.json`, the internalised `PseudonymisationGateway` (source: `aibrain_india/pseudonymisation.py`) automatically substitutes real names, government IDs (Aadhaar · PAN · GSTIN · IFSC · ration card · driving licence · voter ID), contact identifiers (phone · email), and case references (Supreme Court · High Court · District Court · NCLT · DRT formats) with deterministic placeholders BEFORE the prompt leaves your machine. The placeholder ↔ original map lives in memory only (never written to disk; destroyed when the gateway goes out of scope). Cloud vendors see only the abstract structure of the matter; the user sees real values restored in the response.
 
 **For actual client matters under attorney-client privilege** (Bharatiya Sakshya Adhiniyam 2023 Section 132 / Indian Evidence Act 1872 Section 126) → **prefer the Local Ollama tier**. If cloud mode is unavoidable for quality reasons, the Gateway sanitisation is your structural privacy primitive — but execute your client engagement letter's AI-disclosure clause first, and document the basis in your audit log.
 
@@ -193,8 +193,8 @@ The wedge: every other cloud-AI legal tool sends raw client PII to the LLM by de
 ## 📁 Where your data lives
 
 ```
-~/.ailawfirm-india/                  ← Mac/Linux
-C:\Users\YourName\.ailawfirm-india\  ← Windows
+~/.aibrain-india/                  ← Mac/Linux
+C:\Users\YourName\.aibrain-india\  ← Windows
 ├── palace/                          ← all matter/client/citation memory (ChromaDB)
 ├── config.json                      ← your settings
 └── people_map.json                  ← optional client alias system
@@ -211,10 +211,10 @@ When a new version of AI Brain — India is published, you pull it in with **one
 ### Path 1 — Plain terminal
 
 ```
-ailawfirm-india update
+aibrain-india update
 ```
 
-Under the hood this runs `pip install --upgrade git+https://github.com/Wolfgangrush/ai-brain-india.git`. After it finishes, restart any open `ailawfirm-india` session so the new skills + prompts load.
+Under the hood this runs `pip install --upgrade git+https://github.com/Wolfgangrush/ai-brain-india.git`. After it finishes, restart any open `aibrain-india` session so the new skills + prompts load.
 
 ### Path 2 — Inside Claude Code
 
@@ -234,7 +234,7 @@ Type:
 /update
 ```
 
-Same outcome — Gemini calls `ailawfirm-india update` for you.
+Same outcome — Gemini calls `aibrain-india update` for you.
 
 ### When to update
 
@@ -246,7 +246,7 @@ Same outcome — Gemini calls `ailawfirm-india update` for you.
 
 - Your matter folders (`~/Desktop/<your-firm>/<matter>/...`)
 - Your project-root `CLAUDE.md` (your customisations always win)
-- Your `~/.ailawfirm-india/` config + palace data
+- Your `~/.aibrain-india/` config + palace data
 - Your chosen AI model setup (Ollama · DeepSeek · Claude · Gemini)
 
 Only the firm's installed Python code, skills, and template files refresh. Your practice is unaffected.
@@ -256,7 +256,7 @@ Only the firm's installed Python code, skills, and template files refresh. Your 
 If a new version updates the template `CLAUDE.md` (the firm's standing rules), your project-root `CLAUDE.md` is preserved because your customisations always win. To see what changed in the template after an update:
 
 ```
-diff CLAUDE.md "$(python3 -c 'import ailawfirm_india, os; print(os.path.join(os.path.dirname(ailawfirm_india.__file__), "templates/CLAUDE.md"))')"
+diff CLAUDE.md "$(python3 -c 'import aibrain_india, os; print(os.path.join(os.path.dirname(aibrain_india.__file__), "templates/CLAUDE.md"))')"
 ```
 
 Review the diff and merge what you want into your own `CLAUDE.md`.
@@ -269,11 +269,11 @@ If you're on a fanless 8GB Mac (M1/M2 Air, base Mac mini) and notice the laptop 
 
 | Command | What it does |
 |---|---|
-| `ailawfirm-india lite on` | Enables lite mode — defers per-draft `.docx` generation (pandoc is the biggest single CPU consumer per drafting turn) and skips MCP autostart. Drafts saved as `.md` during the session. |
-| `ailawfirm-india finalize <matter>` | Batch-generates `.docx` for every `.md` file in a matter folder. Runs `nice`'d pandoc once per file. Skips files where `.docx` is already up-to-date. Use at end of session. |
-| `ailawfirm-india doctor` | Reports charger state, lite mode, pandoc presence, Python version, and memory pressure. Use when the laptop feels hot or slow. |
+| `aibrain-india lite on` | Enables lite mode — defers per-draft `.docx` generation (pandoc is the biggest single CPU consumer per drafting turn) and skips MCP autostart. Drafts saved as `.md` during the session. |
+| `aibrain-india finalize <matter>` | Batch-generates `.docx` for every `.md` file in a matter folder. Runs `nice`'d pandoc once per file. Skips files where `.docx` is already up-to-date. Use at end of session. |
+| `aibrain-india doctor` | Reports charger state, lite mode, pandoc presence, Python version, and memory pressure. Use when the laptop feels hot or slow. |
 
-Lite mode is **opt-in**. Default behaviour is unchanged — upgrading via `ailawfirm-india update` does not alter how the firm works unless you explicitly enable lite mode.
+Lite mode is **opt-in**. Default behaviour is unchanged — upgrading via `aibrain-india update` does not alter how the firm works unless you explicitly enable lite mode.
 
 Quality is **unchanged**. `pandoc` is deterministic for the same input — the `.docx` produced by `finalize` at end of session is bit-identical to the `.docx` that would have been produced per-draft.
 

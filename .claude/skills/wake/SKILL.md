@@ -37,21 +37,21 @@ If either pass fails, display warning before proceeding.
 ### Step 2: System state check
 ```bash
 echo "Python: $(python3 --version 2>&1)"
-echo "Package: $(pip show ailawfirm_india 2>&1 | head -3)"
-echo "Data dir: $(ls -la ~/.ailawfirm-india/ 2>&1 | head -5)"
-echo "Config: $(cat ~/.ailawfirm-india/config.json 2>&1 | head -10)"
+echo "Package: $(pip show aibrain_india 2>&1 | head -3)"
+echo "Data dir: $(ls -la ~/.aibrain-india/ 2>&1 | head -5)"
+echo "Config: $(cat ~/.aibrain-india/config.json 2>&1 | head -10)"
 
 # v0.1.2 thermal hygiene state (helpful on fanless 8GB Macs)
 echo ""
 echo "Thermal hygiene (v0.1.2):"
-if [ -f ~/.ailawfirm-india/lite.flag ] || [ "$AILAWFIRM_LITE" = "1" ]; then
-  echo "  Lite mode: ON — drafts save as .md · run 'ailawfirm-india finalize <matter>' at session end for .docx"
+if [ -f ~/.aibrain-india/lite.flag ] || [ "$AIBRAIN_LITE" = "1" ]; then
+  echo "  Lite mode: ON — drafts save as .md · run 'aibrain-india finalize <matter>' at session end for .docx"
 else
   echo "  Lite mode: OFF (default)"
-  echo "  → If your Mac runs hot during long sessions:  ailawfirm-india lite on"
+  echo "  → If your Mac runs hot during long sessions:  aibrain-india lite on"
 fi
-echo "  → Diagnose anytime:                            ailawfirm-india doctor"
-echo "  → Batch-generate .docx for a matter folder:    ailawfirm-india finalize <matter>"
+echo "  → Diagnose anytime:                            aibrain-india doctor"
+echo "  → Batch-generate .docx for a matter folder:    aibrain-india finalize <matter>"
 ```
 
 ### Step 3: Jurisdiction context
@@ -82,8 +82,8 @@ Display the India-specific legal framework:
 
 **System:**
 - Python: [version]
-- Package: ailawfirm_india [version]
-- Data: ~/.ailawfirm-india/ [status]
+- Package: aibrain_india [version]
+- Data: ~/.aibrain-india/ [status]
 
 **7 specialists online.**
 **14 High Courts + Supreme Court mapped.**

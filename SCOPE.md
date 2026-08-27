@@ -3,7 +3,7 @@
 ## In scope (v0.1 must-haves)
 
 - [x] Forked from MemPalace 3.0.0 (MIT)
-- [x] Package renamed to `ailawfirm_india`
+- [x] Package renamed to `aibrain_india`
 - [x] pyproject.toml v0.1.0 with India Solo metadata
 - [x] README positioned for Indian solo advocates, MemPalace credited
 - [x] SCOPE.md (this file)

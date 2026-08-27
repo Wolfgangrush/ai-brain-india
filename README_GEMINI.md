@@ -29,7 +29,7 @@ ai-law-firm-india-main/
 │       └── deadline.toml             · 📅 Deadline Tracker
 ├── GEMINI.md                        ← NEW · Gemini hierarchical context (loaded automatically)
 ├── README_GEMINI.md                 ← NEW · This file
-└── ailawfirm_india/                  ← Python backbone (unchanged)
+└── aibrain_india/                  ← Python backbone (unchanged)
 ```
 
 **Nothing in the existing codebase was modified.** The Gemini port is additive only. Both `.claude/` (Claude Code) and `.gemini/` (Gemini CLI) coexist — choose whichever brain you want for any session.
@@ -46,7 +46,7 @@ Three honest reasons an Indian advocate might choose Gemini over Claude or Ollam
 | **Cheaper than Claude** | Gemini paid tier typically lands ₹500-2000/mo for moderate use vs Claude's ₹1500-5000/mo |
 | **Already in the ecosystem** | If you already use Google Workspace / Drive / Sheets, the Gemini API ties in cleanly |
 
-**Caveat — privacy:** Gemini **free tier uses prompts for training** by Google's stated policy. Gemini **paid tier does NOT** (per [Google AI Studio terms](https://ai.google.dev/gemini-api/terms)). For client data → **paid tier only**, or use local Ollama via the existing `ailawfirm-india` CLI.
+**Caveat — privacy:** Gemini **free tier uses prompts for training** by Google's stated policy. Gemini **paid tier does NOT** (per [Google AI Studio terms](https://ai.google.dev/gemini-api/terms)). For client data → **paid tier only**, or use local Ollama via the existing `aibrain-india` CLI.
 
 See [MODEL_SETUP.md](MODEL_SETUP.md) §Option D for the full Gemini privacy table.
 
@@ -83,7 +83,7 @@ Persist this in `~/.zshrc` (Mac/Linux) or PowerShell profile (Windows) so it sur
 
 ### Step 3 — Install the Python backbone (one-time, if not already done)
 
-The Gemini commands call into the same `ailawfirm_india` Python package as the Claude Code port:
+The Gemini commands call into the same `aibrain_india` Python package as the Claude Code port:
 
 ```bash
 pip install -e .
@@ -130,7 +130,7 @@ At the end of the session:
 > /retrospective
 ```
 
-A timestamped session summary is written to `~/.ailawfirm-india/sessions/session_YYYY-MM-DD_HHMM_gemini.md` — the firm's institutional memory carries forward.
+A timestamped session summary is written to `~/.aibrain-india/sessions/session_YYYY-MM-DD_HHMM_gemini.md` — the firm's institutional memory carries forward.
 
 ---
 
@@ -154,14 +154,14 @@ A timestamped session summary is written to `~/.ailawfirm-india/sessions/session
 
 | What you are running | Where your data goes |
 |---|---|
-| The Python backbone (`ailawfirm_india`) + `~/.ailawfirm-india/` data | **Your laptop only.** SQLite + ChromaDB. Never leaves. |
+| The Python backbone (`aibrain_india`) + `~/.aibrain-india/` data | **Your laptop only.** SQLite + ChromaDB. Never leaves. |
 | `GEMINI.md` + `.gemini/commands/*.toml` (this port) | **Your laptop only.** Loaded by Gemini CLI from disk. |
 | **What you type into the `gemini` prompt** | **Google's Gemini infrastructure (USA + globally).** Paid tier: NOT used for training. Free tier: MAY be used for training. |
 | **What Gemini types back to you** | Returned over the network from Google's servers. |
 
 **Decision rule for client data:**
 
-- ✅ **Local Ollama** (via the existing `ailawfirm-india` CLI, `"ai_provider": "ollama"`) → real client matters, attorney-client privileged research, DPDP-sensitive material
+- ✅ **Local Ollama** (via the existing `aibrain-india` CLI, `"ai_provider": "ollama"`) → real client matters, attorney-client privileged research, DPDP-sensitive material
 - ✅ **Gemini paid tier** (this port) → drafting templates, public statutes, DPDP/BNS/CPC study, generic writing, LinkedIn-post compliance checks (no real client names)
 - ❌ **Gemini free tier** → never for any work that could be construed as confidential. Training-data inclusion is the default on free tier.
 - ❌ **Any cloud LLM** for any client data without client consent + verified data-processing agreement → breach of **BCI Rule 17 + Advocates Act §35**.
@@ -176,7 +176,7 @@ This is a non-negotiable line. The implementation can flex by income (see [MODEL
 - Does **NOT** disable, replace, or compete with the Claude Code port. Both coexist.
 - Does **NOT** read or write to MemPalace or any other personal data store.
 - Does **NOT** access your personal diary, knowledge graph, or self-assessment data.
-- Does **NOT** route around your local-Ollama setting in `~/.ailawfirm-india/config.json`. If you want the bundled CLI to use Ollama, that CLI honours its own config independently. This Gemini port is a SEPARATE LLM brain you invoke deliberately by running `gemini`.
+- Does **NOT** route around your local-Ollama setting in `~/.aibrain-india/config.json`. If you want the bundled CLI to use Ollama, that CLI honours its own config independently. This Gemini port is a SEPARATE LLM brain you invoke deliberately by running `gemini`.
 
 ---
 
@@ -189,12 +189,12 @@ Node 20+ installed? `npm install -g @google/gemini-cli` succeeded? Restart termi
 Make sure you launched `gemini` from inside the `ai-law-firm-india-main/` folder (the one containing `.gemini/`). Project-level commands need the working directory to match.
 
 ### `python3: command not found` inside a Gemini command
-The Gemini commands call `python3` via shell injection. Make sure Python 3.10+ is on `PATH` and `ailawfirm_india` is installed (`pip install -e .` from this folder).
+The Gemini commands call `python3` via shell injection. Make sure Python 3.10+ is on `PATH` and `aibrain_india` is installed (`pip install -e .` from this folder).
 
-### `ailawfirm_india` import errors
+### `aibrain_india` import errors
 ```bash
 pip install -e .
-python3 -c "import ailawfirm_india; print(ailawfirm_india.__file__)"
+python3 -c "import aibrain_india; print(aibrain_india.__file__)"
 ```
 If the import succeeds, the Gemini commands will find it.
 
@@ -220,7 +220,7 @@ Check at [Google AI Studio billing](https://aistudio.google.com/app/billing). If
 | Argument passing | Variable depending on invocation | `{{args}}` placeholder substituted at call time |
 | Discovery | `claude` reads `.claude/` automatically | `gemini` reads `.gemini/` automatically |
 
-Both ports point at the **same** Python backbone (`ailawfirm_india/`) and the **same** data store (`~/.ailawfirm-india/`). The only difference is which LLM is the brain on top.
+Both ports point at the **same** Python backbone (`aibrain_india/`) and the **same** data store (`~/.aibrain-india/`). The only difference is which LLM is the brain on top.
 
 ---
 
@@ -230,7 +230,7 @@ Both ports point at the **same** Python backbone (`ailawfirm_india/`) and the **
 - **v0.2** *(when the main repo's v0.2 lands)* — real statute text wired into `/drafting` + `/deadline` · full Limitation Act 1963 Schedule · matter store in `/matter`
 - **v0.3+** — Wolfgang_rush drafting plugin integration · cause-list scraping · calendar sync
 
-If the main repo `ailawfirm_india/` upgrades, this Gemini port inherits the upgrade automatically (the TOML commands call the same Python functions).
+If the main repo `aibrain_india/` upgrades, this Gemini port inherits the upgrade automatically (the TOML commands call the same Python functions).
 
 ---
 

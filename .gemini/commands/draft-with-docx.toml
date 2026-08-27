@@ -28,7 +28,7 @@ Identify what the advocate is asking you to draft:
 
 Before pairing, check whether the firm is in lite mode:
 
-!{[ -f ~/.ailawfirm-india/lite.flag ] || [ "$AILAWFIRM_LITE" = "1" ] && echo "LITE_MODE_ON" || echo "LITE_MODE_OFF"}
+!{[ -f ~/.aibrain-india/lite.flag ] || [ "$AIBRAIN_LITE" = "1" ] && echo "LITE_MODE_ON" || echo "LITE_MODE_OFF"}
 
 If the output is `LITE_MODE_ON`:
 
@@ -36,7 +36,7 @@ If the output is `LITE_MODE_ON`:
 - Tell the advocate:
   > ✍️ Draft saved as markdown (lite mode ON).
   > When ready to file/email, batch-generate `.docx`:
-  >   `ailawfirm-india finalize <matter-folder>`
+  >   `aibrain-india finalize <matter-folder>`
 
 If the output is `LITE_MODE_OFF` (default), proceed with normal md+docx pairing below.
 

@@ -52,7 +52,7 @@ python -m pip install git+https://github.com/Wolfgangrush/ai-brain-india.git
 
 **Verify it worked:** In PowerShell, paste:
 ```
-python -c "import ailawfirm_india; print('OK')"
+python -c "import aibrain_india; print('OK')"
 ```
 You should see `OK`. That means the tool is installed.
 
@@ -110,7 +110,7 @@ See [MODEL_SETUP.md](MODEL_SETUP.md).
 
 In PowerShell:
 ```
-ailawfirm-india
+aibrain-india
 ```
 
 You should see the welcome banner. Type `help` or just start asking questions:
@@ -125,13 +125,13 @@ You should see the welcome banner. Type `help` or just start asking questions:
 ## 📁 Where your data lives on Windows
 
 ```
-C:\Users\YourName\.ailawfirm-india\
+C:\Users\YourName\.aibrain-india\
 ├── palace\                   ← all your matter/client/citation memory
 ├── config.json               ← which AI model you've connected
 └── people_map.json           ← optional client/party alias system
 ```
 
-**To backup:** In File Explorer, navigate to `C:\Users\YourName\` (replace YourName with your actual Windows username). You'll see a folder called `.ailawfirm-india` (the dot prefix means "hidden" — make sure "Show hidden files" is on in File Explorer's View menu). Copy this folder to OneDrive, Dropbox, or a USB drive.
+**To backup:** In File Explorer, navigate to `C:\Users\YourName\` (replace YourName with your actual Windows username). You'll see a folder called `.aibrain-india` (the dot prefix means "hidden" — make sure "Show hidden files" is on in File Explorer's View menu). Copy this folder to OneDrive, Dropbox, or a USB drive.
 
 **To find your Windows username:** open PowerShell and type:
 ```
@@ -152,7 +152,7 @@ PowerShell needs admin rights ONCE for the install. Close PowerShell, then:
 3. Click Yes on the UAC prompt
 4. Re-run Step 2
 
-### "ailawfirm-india not recognized" after install
+### "aibrain-india not recognized" after install
 Add Python Scripts to PATH:
 1. Press Windows key, type `environment variables`, click "Edit the system environment variables"
 2. Click "Environment Variables..." button
@@ -174,7 +174,7 @@ Some antivirus tools (Avast, McAfee) block pip installs of unknown packages. Tem
 ## 🪟 Windows-specific notes
 
 - **File paths use backslashes** on Windows (`C:\Users\...`) but the tool also accepts forward slashes (`/Users/...`).
-- **Hidden files:** the `.ailawfirm-india` folder starts with a dot. Windows hides dotfiles by default. Turn on "Show hidden files" in File Explorer → View menu.
+- **Hidden files:** the `.aibrain-india` folder starts with a dot. Windows hides dotfiles by default. Turn on "Show hidden files" in File Explorer → View menu.
 - **Encoding:** the tool uses UTF-8 throughout. If you see weird characters (`?` or boxes) when typing Hindi/Marathi/regional language, run `chcp 65001` in PowerShell before launching the tool — this sets UTF-8 mode.
 - **Long paths:** if your Windows username is very long or your folder structure deep, you may hit Windows 260-character path limits. Move your install to a shorter path (e.g., `C:\dev\`) if you see "path too long" errors.
 

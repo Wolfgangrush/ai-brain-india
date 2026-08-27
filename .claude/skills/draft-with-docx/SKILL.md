@@ -33,11 +33,11 @@ For every `<filename>.md` produced, write `<filename>.docx` in the SAME director
 
 Before pairing, check whether the firm is in lite mode. Lite mode is enabled when EITHER:
 
-- The file `~/.ailawfirm-india/lite.flag` exists, OR
-- The environment variable `AILAWFIRM_LITE` is set to `1`
+- The file `~/.aibrain-india/lite.flag` exists, OR
+- The environment variable `AIBRAIN_LITE` is set to `1`
 
 ```bash
-[ -f ~/.ailawfirm-india/lite.flag ] || [ "$AILAWFIRM_LITE" = "1" ] && echo "LITE" || echo "NORMAL"
+[ -f ~/.aibrain-india/lite.flag ] || [ "$AIBRAIN_LITE" = "1" ] && echo "LITE" || echo "NORMAL"
 ```
 
 If lite mode is ON:
@@ -46,7 +46,7 @@ If lite mode is ON:
 - Tell the advocate:
   > ✍️ Draft saved as markdown (lite mode ON).
   > When ready to file/email, batch-generate .docx:
-  >   `ailawfirm-india finalize <matter-folder>`
+  >   `aibrain-india finalize <matter-folder>`
 
 If lite mode is OFF (default), proceed with normal md+docx pairing below.
 

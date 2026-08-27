@@ -18,7 +18,7 @@ Run these shell commands and report PASS/FAIL inline.
 
 ## Step 2 — System state check
 
-!{echo "Python: $(python3 --version 2>&1)" && echo "Package: $(pip show ailawfirm_india 2>&1 | head -3)" && echo "Data dir: $(ls -la ~/.ailawfirm-india/ 2>&1 | head -5)" && echo "Config: $(cat ~/.ailawfirm-india/config.json 2>&1 | head -10)"}
+!{echo "Python: $(python3 --version 2>&1)" && echo "Package: $(pip show aibrain_india 2>&1 | head -3)" && echo "Data dir: $(ls -la ~/.aibrain-india/ 2>&1 | head -5)" && echo "Config: $(cat ~/.aibrain-india/config.json 2>&1 | head -10)"}
 
 ## Step 3 — Jurisdiction context (render)
 
@@ -51,8 +51,8 @@ Format:
 
 **System:**
 - Python: [from check]
-- Package: ailawfirm_india [version from check]
-- Data: ~/.ailawfirm-india/ [status]
+- Package: aibrain_india [version from check]
+- Data: ~/.aibrain-india/ [status]
 - LLM brain: Gemini CLI
 
 **7 specialists online.**

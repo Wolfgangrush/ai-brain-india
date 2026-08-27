@@ -1,6 +1,6 @@
 """Tests for ontology module — v0.1."""
 
-from ailawfirm_india.core.ontology import (
+from aibrain_india.core.ontology import (
     MatterType,
     IndianCourt,
     IndianStatute,
