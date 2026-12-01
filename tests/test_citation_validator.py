@@ -73,3 +73,29 @@ def test_air_missing_court_invalid():
 def test_scc_missing_parens_invalid():
     r = india_citation_validator("2023 4 SCC 121")
     assert r["valid"] is False
+
+
+def test_air_high_court_with_ampersand_valid():
+    r = india_citation_validator("AIR 2020 P&H 123")
+    assert r["valid"] is True
+    assert r["format"] == "AIR"
+    assert r["year"] == 2020
+    assert r["court_or_reporter"] == "P&H"
+    assert r["page_or_serial"] == 123
+
+    r2 = india_citation_validator("AIR 2019 J&K 45")
+    assert r2["valid"] is True
+    assert r2["court_or_reporter"] == "J&K"
+
+
+def test_scc_online_high_court_with_ampersand_valid():
+    r = india_citation_validator("2024 SCC OnLine P&H 456")
+    assert r["valid"] is True
+    assert r["format"] == "SCC_ONLINE"
+    assert r["court_or_reporter"] == "P&H"
+    assert r["page_or_serial"] == 456
+
+
+def test_air_trailing_ampersand_invalid():
+    r = india_citation_validator("AIR 2020 P& 123")
+    assert r["valid"] is False

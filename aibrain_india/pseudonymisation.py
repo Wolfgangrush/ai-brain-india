@@ -37,7 +37,6 @@ import re
 from dataclasses import dataclass, field
 
 from ._pii_validators import (
-    aadhaar_validate,
     gstin_validate,
 )
 
@@ -296,7 +295,7 @@ class PseudonymisationGateway:
         # Patterns in priority order — more-specific first so they don't get clobbered
         # Each: (regex_pattern, entity_type_label)
         self.patterns: list[tuple[re.Pattern, str]] = [
-            (AADHAAR_RE, "AADHAAR", aadhaar_validate),
+            (AADHAAR_RE, "AADHAAR"),
             (PAN_RE, "PAN"),
             (GSTIN_RE, "GSTIN", gstin_validate),
             (IFSC_RE, "IFSC"),

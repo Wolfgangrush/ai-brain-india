@@ -124,3 +124,17 @@ def test_no_collateral_damage_on_legal_terms():
     assert "[PERSON_" not in clean
     assert "CPC" in clean
     assert "IPC" in clean
+
+
+def test_aadhaar_with_checksum_typo_still_redacted():
+    """12-digit Aadhaar-shaped numbers must fail closed even on Verhoeff typo."""
+    gw = PseudonymisationGateway()
+    typo_aadhaar = "9999 9999 0018"  # 1 digit altered from valid 9999 9999 0019
+    clean, token_map = gw.sanitize(f"Aadhaar {typo_aadhaar} belongs to the client.")
+    assert typo_aadhaar not in clean
+    assert "[AADHAAR_1]" in clean
+    assert gw.desanitize(clean, token_map) == f"Aadhaar {typo_aadhaar} belongs to the client."
+
+    safe, detected = gw.is_safe_for_cloud(f"Aadhaar {typo_aadhaar} belongs to the client.")
+    assert safe is False
+    assert "AADHAAR" in detected

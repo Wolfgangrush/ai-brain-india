@@ -9,60 +9,104 @@ AIBRAIN_INDIA_* to avoid colliding with a user's existing Brain install.
 
 import json
 import os
+import re
 from pathlib import Path
 
 DEFAULT_PALACE_PATH = os.path.expanduser("~/.aibrain-india/palace")
 DEFAULT_COLLECTION_NAME = "aibrain_india_drawers"
 
 DEFAULT_TOPIC_WINGS = [
-    "emotions",
-    "consciousness",
-    "memory",
-    "technical",
-    "identity",
-    "family",
-    "creative",
+    "pleadings",
+    "correspondence",
+    "orders",
+    "evidence",
+    "research",
+    "compliance",
+    "deadlines",
 ]
 
 DEFAULT_HALL_KEYWORDS = {
-    "emotions": [
-        "scared",
-        "afraid",
-        "worried",
-        "happy",
-        "sad",
-        "love",
-        "hate",
-        "feel",
-        "cry",
-        "tears",
+    "pleadings": [
+        "plaint",
+        "written statement",
+        "petition",
+        "affidavit",
+        "rejoinder",
+        "reply",
+        "prayer",
+        "memo",
+        "appeal",
+        "application",
     ],
-    "consciousness": [
-        "consciousness",
-        "conscious",
-        "aware",
-        "real",
-        "genuine",
-        "soul",
-        "exist",
-        "alive",
+    "correspondence": [
+        "notice",
+        "letter",
+        "email",
+        "client",
+        "opposing",
+        "counsel",
+        "instruction",
+        "advisory",
     ],
-    "memory": ["memory", "remember", "forget", "recall", "archive", "palace", "store"],
-    "technical": [
-        "code",
-        "python",
-        "script",
-        "bug",
-        "error",
-        "function",
-        "api",
-        "database",
-        "server",
+    "orders": [
+        "order",
+        "judgment",
+        "decree",
+        "interim",
+        "stay",
+        "injunction",
+        "bail",
+        "award",
+        "directions",
     ],
-    "identity": ["identity", "name", "who am i", "persona", "self"],
-    "family": ["family", "kids", "children", "daughter", "son", "parent", "mother", "father"],
-    "creative": ["game", "gameplay", "player", "app", "design", "art", "music", "story"],
+    "evidence": [
+        "exhibit",
+        "document",
+        "witness",
+        "deposition",
+        "affidavit of evidence",
+        "cross-examination",
+        "annexure",
+        "record",
+    ],
+    "research": [
+        "citation",
+        "precedent",
+        "statute",
+        "section",
+        "article",
+        "judgment",
+        "ratio",
+        "holding",
+    ],
+    "compliance": [
+        "rule 36",
+        "bci",
+        "dpdp",
+        "consent",
+        "privacy",
+        "confidentiality",
+        "ethics",
+        "engagement",
+    ],
+    "deadlines": [
+        "limitation",
+        "hearing",
+        "adjournment",
+        "due date",
+        "filing",
+        "condonation",
+        "next date",
+    ],
 }
+
+
+def _legacy_config_dir(new_dir):
+    """Resolve the pre-2026-08-25 ``.ailawfirm-*`` sibling path across OS separators."""
+    p = Path(new_dir)
+    if p.name.startswith(".aibrain-"):
+        return p.with_name(".ailawfirm-" + p.name[len(".aibrain-") :])
+    return Path(re.sub(r"([/\\])\.aibrain-", r"\1.ailawfirm-", str(new_dir)))
 
 
 def _migrate_legacy_config_dir(new_dir):
@@ -76,12 +120,10 @@ def _migrate_legacy_config_dir(new_dir):
     directory is left exactly where it is and the new one is simply created
     empty — losing data is never an acceptable failure mode here.
     """
-    from pathlib import Path
-
     new_dir = Path(new_dir)
     if new_dir.exists():
         return new_dir
-    legacy = Path(str(new_dir).replace("/.aibrain-", "/.ailawfirm-"))
+    legacy = _legacy_config_dir(new_dir)
     if legacy != new_dir and legacy.is_dir():
         try:
             legacy.rename(new_dir)
@@ -119,6 +161,11 @@ class BrainConfig:
                     self._file_config = json.load(f)
             except (json.JSONDecodeError, OSError):
                 self._file_config = {}
+
+    @property
+    def config_dir(self):
+        """Path to the configuration directory."""
+        return self._config_dir
 
     @property
     def palace_path(self):

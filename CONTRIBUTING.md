@@ -6,7 +6,7 @@ Thanks for wanting to help. **AI Brain — India** is open source (MIT). Contrib
 
 ```bash
 git clone https://github.com/Wolfgangrush/ai-brain-india.git
-cd ai-law-firm-india
+cd ai-brain-india
 pip install -e ".[dev]"
 ```
 

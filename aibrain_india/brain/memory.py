@@ -46,9 +46,26 @@ def _ensure_dir() -> None:
     """Create the memory directory if missing. Never raises."""
     try:
         MEMORY_DIR.mkdir(parents=True, exist_ok=True)
+        try:
+            os.chmod(MEMORY_DIR, 0o700)
+        except OSError:
+            pass
     except Exception:
         # EACCES, ENOSPC, ENOTDIR, weird NFS — silently skip; callers will no-op.
         pass
+
+
+def _pseudonymise(text: str) -> str:
+    """Strip PII/identifiers before writing retrospective logs to disk."""
+    if not text:
+        return text
+    try:
+        from aibrain_india.pseudonymisation import PseudonymisationGateway
+
+        clean, _ = PseudonymisationGateway().sanitize(text)
+        return clean
+    except Exception:
+        return "[REDACTED]"
 
 
 def _now_iso() -> str:
@@ -175,7 +192,7 @@ def log_interaction(query: str, response: dict) -> None:
     blocks the actual brain from running.
     """
     try:
-        q = _safe_query(query)
+        q = _pseudonymise(_safe_query(query))
         r = _safe_response(response)
 
         try:
@@ -207,7 +224,7 @@ def log_interaction(query: str, response: dict) -> None:
             result_payload = r.get("result")
         except Exception:
             result_payload = None
-        summary = _summary_from_result(result_payload)
+        summary = _pseudonymise(_summary_from_result(result_payload))
 
         record = {
             "ts": _now_iso(),
@@ -219,8 +236,18 @@ def log_interaction(query: str, response: dict) -> None:
         }
 
         _ensure_dir()
-        with open(SESSIONS_FILE, "a", encoding="utf-8") as fh:
+        fd = os.open(SESSIONS_FILE, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
+        try:
+            fh = os.fdopen(fd, "a", encoding="utf-8")
+        except Exception:
+            os.close(fd)
+            raise
+        with fh:
             fh.write(json.dumps(record, ensure_ascii=False) + "\n")
+        try:
+            os.chmod(SESSIONS_FILE, 0o600)
+        except OSError:
+            pass
     except Exception:
         # Absolute last-resort safety net — logging must never break the brain.
         return None

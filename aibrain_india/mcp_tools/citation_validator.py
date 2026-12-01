@@ -17,10 +17,12 @@ from aibrain_india.core.ontology import Citation
 
 
 # Regex patterns — PROVENANCE: TRAINED
-_AIR_PATTERN = re.compile(r"^AIR\s+(?P<year>\d{4})\s+(?P<court>[A-Z][A-Za-z]*)\s+(?P<page>\d+)$")
+_AIR_PATTERN = re.compile(
+    r"^AIR\s+(?P<year>\d{4})\s+(?P<court>[A-Z][A-Za-z]*(?:&[A-Z][A-Za-z]*)*)\s+(?P<page>\d+)$"
+)
 _SCC_PATTERN = re.compile(r"^\((?P<year>\d{4})\)\s+(?P<volume>\d+)\s+SCC\s+(?P<page>\d+)$")
 _SCC_ONLINE_PATTERN = re.compile(
-    r"^(?P<year>\d{4})\s+SCC\s+OnLine\s+(?P<court>[A-Z][A-Za-z]*)\s+(?P<serial>\d+)$"
+    r"^(?P<year>\d{4})\s+SCC\s+OnLine\s+(?P<court>[A-Z][A-Za-z]*(?:&[A-Z][A-Za-z]*)*)\s+(?P<serial>\d+)$"
 )
 
 

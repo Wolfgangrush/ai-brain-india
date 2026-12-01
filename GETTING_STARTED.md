@@ -25,7 +25,7 @@ The big firms have armies of associates to check citations, manage matters, draf
 - **You stay BCI-Rule-36 safe.** A built-in firewall checks language for solicitation/advertising risk before you publish anything.
 - **You save money.** Manupatra is ₹15,000+/year. LawNet is more. This is ₹0.
 - **You stay private.** Your client matters NEVER leave your laptop unless you choose to send them somewhere.
-- **You can scale.** When you hire your first associate, switch from `--mode solo` to `--mode firm` — same tool, same data, more users.
+- **Room to grow.** Multi-advocate firm mode is planned for a future release (v0.2+); this release focuses on solo practice.
 
 ## 🧠 What's inside (in plain English)
 

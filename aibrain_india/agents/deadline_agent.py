@@ -49,39 +49,65 @@ _DATE_PATTERNS = [
 ]
 
 
+def _safe_date(y: int, mo: int, d: int):
+    """Return datetime.date(y, mo, d) or None if out of range."""
+    try:
+        return date(y, mo, d)
+    except ValueError:
+        return None
+
+
 def _detect_date(text: str):
     """Return a datetime.date if a recognisable date appears in text, else None."""
     if not text:
         return None
     m = _DATE_PATTERNS[0].search(text)
     if m:
-        d, mo, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
-        return date(y, mo, d)
+        a, b, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        parsed = _safe_date(y, b, a) or _safe_date(y, a, b)
+        if parsed is not None:
+            return parsed
     m = _DATE_PATTERNS[1].search(text)
     if m:
         y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
-        return date(y, mo, d)
+        parsed = _safe_date(y, mo, d)
+        if parsed is not None:
+            return parsed
     m = _DATE_PATTERNS[2].search(text)
     if m:
         d = int(m.group(1))
         mo = _MONTHS.get(m.group(2).lower())
-        if mo is None:
-            return None
-        return date(int(m.group(3)), mo, d)
+        if mo is not None:
+            parsed = _safe_date(int(m.group(3)), mo, d)
+            if parsed is not None:
+                return parsed
     m = _DATE_PATTERNS[3].search(text)
     if m:
         mo = _MONTHS.get(m.group(1).lower())
-        if mo is None:
-            return None
-        return date(int(m.group(3)), mo, int(m.group(2)))
+        if mo is not None:
+            parsed = _safe_date(int(m.group(3)), mo, int(m.group(2)))
+            if parsed is not None:
+                return parsed
     return None
 
 
 def _classify(text: str):
     """First-match keyword classifier. Returns (category_label, period_days, article)."""
     low = text.lower()
+    if (
+        "letters patent" in low
+        or "intra-court" in low
+        or "intra court" in low
+        or "same high court" in low
+        or re.search(r"\blpa\b", low)
+    ):
+        return (
+            "Intra-Court / Letters Patent Appeal (High Court)",
+            30,
+            "Art 117 Limitation Act 1963",
+        )
     if "appeal" in low and ("high court" in low or " hc" in low):
-        return ("Appeal to High Court", 90, "Art 116/117 Limitation Act 1963")
+        return ("Appeal to High Court", 90, "Art 116(a) Limitation Act 1963")
     if "appeal" in low and ("district" in low or "lower" in low or "subordinate" in low):
         return ("Appeal to District/Lower Court", 30, "Art 116 Limitation Act 1963")
     if "review" in low:

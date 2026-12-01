@@ -124,18 +124,9 @@ pip install git+https://github.com/Wolfgangrush/ai-brain-india.git
 Three honest options — see [MODEL_SETUP.md](MODEL_SETUP.md) for the privacy table:
 
 
-> ### ⚠️ Local-model tier is NOT wired yet (2026-08-16)
-> The local Ollama tier described below is **not implemented in this release** — no code path
-> routes inference to Ollama, so nothing in this repository currently delivers the
-> "nothing leaves your laptop" position, and no regulatory duty here is satisfied by *absence of
-> transmission* today. The **cloud path and its pseudonymisation gateway are real** (wired on
-> every egress, covered by tests). Assume every AI answer is cloud-processed until this notice is
-> removed. See `MODEL_SETUP.md`.
-
-
 | Choice | Cost | Privacy | Best for |
 |---|---|---|---|
-| 🚧 **Local Ollama + Qwen3** | ₹0 forever | ⛔ **NOT WIRED YET** — this tier is not implemented in this release; no duty is satisfied by absence of transmission today | *(planned — next milestone)* |
+| 🥇 **Local Ollama + Qwen3** | ₹0 forever | 🟢 **On-device** — routes to your local Ollama endpoint (`connect-local`), fails closed if unreachable | **Client matters · DPDP-sensitive work** |
 | 🥈 **DeepSeek API** | ~₹80-200/mo | ⚠️ Pseudonymisation Gateway sanitises Aadhaar/PAN/GSTIN/IFSC + names before transmission, but DeepSeek is China-based; opt-out of training mandatory; verify your matter doesn't touch DPDP "Children's Data" / "Disabled Persons' Data" categories before invoking | Non-client work · drafting templates · study |
 | 🥉 **Claude / Gemini API** | ~₹1500-5000/mo | 🟢 Strong (enterprise privacy default-ON) — Gateway sanitises before transmission · supports DPDP Section 8(5) reasonable-security-safeguards posture | Heavy daily users with executed vendor data-processing terms. Gateway sanitisation supports your Section 8(5) safeguard duty but does NOT discharge your DPDP Section 5-7 consent + lawful-basis duties as Data Fiduciary. |
 
@@ -309,7 +300,6 @@ Six additional jurisdictions on the same architecture are now live: 🇸🇬 Sin
 | [SCOPE.md](SCOPE.md) | What's in v0.1, what's not |
 | [KNOWLEDGE_PROVENANCE.md](KNOWLEDGE_PROVENANCE.md) | Every domain claim's source (TRAINED / CITED / STUB) |
 | [TRANSLATION_HELP_WANTED.md](TRANSLATION_HELP_WANTED.md) | Community call for native-speaker translation PRs |
-| [LINKEDIN_POST_INDIA_LAUNCH.md](LINKEDIN_POST_INDIA_LAUNCH.md) | Launch post draft (scheduled May 23 2026) |
 | [WELCOME_QUICK_START.md](WELCOME_QUICK_START.md) | 1-page hand-to-a-friend quickstart (also `.docx`) |
 
 ---

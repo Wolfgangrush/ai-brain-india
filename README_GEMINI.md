@@ -2,7 +2,7 @@
 
 > The same firm you already know, now running on Google's Gemini CLI instead of (or alongside) Claude Code. **Same 7 specialists. Same Python backbone. Same BCI Rule 36 + DPDP firewall. Different LLM brain.**
 
-**Version:** 0.1.1 · **Gemini port:** 2026-05-24 · **License:** MIT · **Publisher:** [Wolfgang_rush](https://github.com/Wolfgangrush)
+**Version:** 2.0.0 · **Gemini port:** 2026-05-24 · **License:** MIT · **Publisher:** [Wolfgang_rush](https://github.com/Wolfgangrush)
 
 ---
 

@@ -6,6 +6,7 @@ When lite mode is on, drafts are saved as .md only at generation time. Run
 burst instead of per-keystroke heat.
 """
 
+import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -50,18 +51,16 @@ def finalize_matter(matter_dir: str, max_cpu: int = 80) -> int:
             print(f"  SKIP (up-to-date): {rel}")
             continue
         try:
-            rc = subprocess.call(
-                [
-                    "nice",
-                    "-n",
-                    "10",
-                    "pandoc",
-                    str(md),
-                    "-o",
-                    str(docx),
-                    "--from=markdown+pipe_tables+yaml_metadata_block",
-                ]
-            )
+            cmd = [
+                "pandoc",
+                str(md),
+                "-o",
+                str(docx),
+                "--from=markdown+pipe_tables+yaml_metadata_block",
+            ]
+            if os.name != "nt":
+                cmd = ["nice", "-n", "10"] + cmd
+            rc = subprocess.call(cmd)
             if rc == 0:
                 converted += 1
                 print(f"  ✓ {rel} → .docx")

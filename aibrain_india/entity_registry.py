@@ -3,10 +3,9 @@
 entity_registry.py — Persistent personal entity registry for Brain.
 
 Knows the difference between Riley (a person) and ever (an adverb).
-Built from three sources, in priority order:
+Built from two local sources, in priority order:
   1. Onboarding — what the user explicitly told us
   2. Learned — what we inferred from session history with high confidence
-  3. Researched — what we looked up via Wikipedia for unknown words
 
 Usage:
     from aibrain_india.entity_registry import EntityRegistry
@@ -17,8 +16,6 @@ Usage:
 
 import json
 import re
-import urllib.request
-import urllib.parse
 from pathlib import Path
 from typing import Optional
 
@@ -125,141 +122,6 @@ CONCEPT_CONTEXT_PATTERNS = [
     r"\bwill\s+{name}\b",  # "will ever"
     r"(?:the\s+)?{name}\s+(?:of|in|at|for|to)\b",  # "the grace of", "the mark of"
 ]
-
-
-# ─────────────────────────────────────────────────────────────────────────────
-# Wikipedia lookup for unknown words
-# ─────────────────────────────────────────────────────────────────────────────
-
-# Phrases in Wikipedia summaries that indicate a personal name
-NAME_INDICATOR_PHRASES = [
-    "given name",
-    "personal name",
-    "first name",
-    "forename",
-    "masculine name",
-    "feminine name",
-    "boy's name",
-    "girl's name",
-    "male name",
-    "female name",
-    "irish name",
-    "welsh name",
-    "scottish name",
-    "gaelic name",
-    "hebrew name",
-    "arabic name",
-    "norse name",
-    "old english name",
-    "is a name",
-    "as a name",
-    "name meaning",
-    "name derived from",
-    "legendary irish",
-    "legendary welsh",
-    "legendary scottish",
-]
-
-PLACE_INDICATOR_PHRASES = [
-    "city in",
-    "town in",
-    "village in",
-    "municipality",
-    "capital of",
-    "district of",
-    "county",
-    "province",
-    "region of",
-    "island of",
-    "mountain in",
-    "river in",
-]
-
-
-def _wikipedia_lookup(word: str) -> dict:
-    """
-    Look up a word via Wikipedia REST API.
-    Returns inferred type (person/place/concept/unknown) + confidence + summary.
-    Free, no API key, handles disambiguation pages.
-    """
-    try:
-        url = (
-            f"https://en.wikipedia.org/api/rest_v1/page/summary/{urllib.parse.quote(word, safe='')}"
-        )
-        req = urllib.request.Request(url, headers={"User-Agent": "Brain/1.0"})
-        with urllib.request.urlopen(req, timeout=5) as resp:
-            data = json.loads(resp.read())
-
-        page_type = data.get("type", "")
-        extract = data.get("extract", "").lower()
-        title = data.get("title", word)
-
-        # Disambiguation — look at description
-        if page_type == "disambiguation":
-            desc = data.get("description", "").lower()
-            if any(p in desc for p in ["name", "given name"]):
-                return {
-                    "inferred_type": "person",
-                    "confidence": 0.65,
-                    "wiki_summary": extract[:200],
-                    "wiki_title": title,
-                    "note": "disambiguation page with name entries",
-                }
-            return {
-                "inferred_type": "ambiguous",
-                "confidence": 0.4,
-                "wiki_summary": extract[:200],
-                "wiki_title": title,
-            }
-
-        # Check for name indicators
-        if any(phrase in extract for phrase in NAME_INDICATOR_PHRASES):
-            # Higher confidence if the word itself is described as a name
-            confidence = (
-                0.90
-                if any(
-                    f"{word.lower()} is a" in extract or f"{word.lower()} (name" in extract
-                    for _ in [1]
-                )
-                else 0.80
-            )
-            return {
-                "inferred_type": "person",
-                "confidence": confidence,
-                "wiki_summary": extract[:200],
-                "wiki_title": title,
-            }
-
-        # Check for place indicators
-        if any(phrase in extract for phrase in PLACE_INDICATOR_PHRASES):
-            return {
-                "inferred_type": "place",
-                "confidence": 0.80,
-                "wiki_summary": extract[:200],
-                "wiki_title": title,
-            }
-
-        # Found but doesn't match name/place patterns
-        return {
-            "inferred_type": "concept",
-            "confidence": 0.60,
-            "wiki_summary": extract[:200],
-            "wiki_title": title,
-        }
-
-    except urllib.error.HTTPError as e:
-        if e.code == 404:
-            # Not in Wikipedia — strong signal it's a proper noun (unusual name, nickname)
-            return {
-                "inferred_type": "person",
-                "confidence": 0.70,
-                "wiki_summary": None,
-                "wiki_title": None,
-                "note": "not found in Wikipedia — likely a proper noun or unusual name",
-            }
-        return {"inferred_type": "unknown", "confidence": 0.0, "wiki_summary": None}
-    except Exception:
-        return {"inferred_type": "unknown", "confidence": 0.0, "wiki_summary": None}
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -509,22 +371,21 @@ class EntityRegistry:
 
     def research(self, word: str, auto_confirm: bool = False) -> dict:
         """
-        Research an unknown word via Wikipedia.
-        Caches result. If auto_confirm=False, marks as unconfirmed (needs user review).
-        Returns the lookup result.
+        Look up an unknown word in local cache (external network lookups disabled).
+        Returns cached result or an offline unknown result.
         """
-        # Already cached?
         cache = self._data.setdefault("wiki_cache", {})
         if word in cache:
             return cache[word]
 
-        result = _wikipedia_lookup(word)
-        result["word"] = word
-        result["confirmed"] = auto_confirm
-
-        cache[word] = result
-        self.save()
-        return result
+        return {
+            "inferred_type": "unknown",
+            "confidence": 0.0,
+            "wiki_summary": None,
+            "word": word,
+            "confirmed": auto_confirm,
+            "note": "offline mode: external lookup disabled",
+        }
 
     def confirm_research(
         self, word: str, entity_type: str, relationship: str = "", context: str = "personal"

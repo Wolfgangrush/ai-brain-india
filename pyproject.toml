@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aibrain_india"
-version = "0.1.2"
+version = "2.0.0"
 description = "AI Brain — India Solo edition. Practice OS for Indian solo advocates. Built on local memory architecture."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -49,6 +49,7 @@ aibrain_india = ["templates/*.md", "templates/*.toml"]
 
 [project.scripts]
 aibrain_india = "aibrain_india:main"
+aibrain-india = "aibrain_india:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=7.0", "build>=1.0", "twine>=4.0"]
