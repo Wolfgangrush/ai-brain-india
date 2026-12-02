@@ -62,13 +62,7 @@ pandoc "<filename>.md" -o "<filename>.docx" \
   --from=markdown+pipe_tables+yaml_metadata_block
 ```
 
-If pandoc is unavailable, fall back to python-docx via pypandoc:
-
-```bash
-python3 -c "import pypandoc; pypandoc.convert_file('<filename>.md', 'docx', outputfile='<filename>.docx')"
-```
-
-If neither is available, install pandoc:
+If pandoc is unavailable, install pandoc:
 
 ```bash
 # macOS

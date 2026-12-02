@@ -376,7 +376,23 @@ def cmd_ask(args):
     """One-shot: send a query through the brain (classify → route → agent) and print the answer."""
     from .brain.repl import run_ask
 
-    query = " ".join(args.query) if isinstance(args.query, list) else str(args.query or "")
+    if isinstance(args.query, list):
+        if args.query == ["-"]:
+            try:
+                query = sys.stdin.read()
+            except OSError:
+                query = ""
+        elif args.query:
+            query = " ".join(args.query)
+        elif not sys.stdin.isatty():
+            try:
+                query = sys.stdin.read()
+            except OSError:
+                query = ""
+        else:
+            query = ""
+    else:
+        query = str(args.query or "")
     return run_ask(query.strip())
 
 
@@ -587,7 +603,9 @@ def main():
         "ask", help="Ask the brain one question — it routes to the right specialist"
     )
     p_ask.add_argument(
-        "query", nargs="+", help='Your question, e.g. "limitation for HC appeal filed 12 Jan 2026"'
+        "query",
+        nargs="*",
+        help='Your question (or omit / pass "-" to read from stdin), e.g. "limitation for HC appeal filed 12 Jan 2026"',
     )
 
     # chat — interactive terminal session with the brain

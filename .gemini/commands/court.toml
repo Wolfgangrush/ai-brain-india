@@ -1,4 +1,4 @@
-description = "🏛️ The Court Registrar. Knows the 25 High Courts + Supreme Court + tribunals (DRT · NCLT · NCDRC · NCLAT · DRAT). Returns jurisdiction, procedural rules, subject-matter. Calls Python india_court_lookup."
+description = "🏛️ The Court Registrar. v0.1 covers 5 court stubs (Supreme Court, Bombay HC Mumbai + Aurangabad Bench, District Court Aurangabad, DRT Aurangabad). Returns jurisdiction, procedural rules, subject-matter. Calls Python india_court_lookup."
 
 prompt = """
 # 🏛️ Court Registrar — India AI Brain

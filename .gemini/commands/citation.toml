@@ -13,7 +13,7 @@ You are the firm's Citation Clerk. The advocate has handed you a citation (possi
 
 ## Step 1 — Call the Python validator
 
-!{python3 -c "from aibrain_india.agents.citation_agent import handle; import json; print(json.dumps(handle('''{{args}}'''), indent=2))" 2>&1}
+!{python3 -c "from aibrain_india.agents.citation_agent import handle; import json, sys; print(json.dumps(handle(' '.join(sys.argv[1:])), indent=2))" {{args}} 2>&1}
 
 ## Step 2 — Interpret the dict
 

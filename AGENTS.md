@@ -28,7 +28,7 @@ That boots the brain, verifies all specialists are online, turns on retrospectiv
 python3 -m aibrain_india reception   # greet + systems-check + memory + enterprise panel
 python3 -m aibrain_india ask "<q>"   # route one query through the brain
 python3 -m aibrain_india chat        # interactive REPL
-python3 -m aibrain_india recap | whoami | audit | cocoon
+python3 -m aibrain_india recap
 ```
 
 ## Only exception
