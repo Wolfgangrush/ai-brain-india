@@ -11,11 +11,11 @@ def test_cli_ask_reads_stdin_when_dash_passed(monkeypatch):
     captured = []
     monkeypatch.setattr(repl, "run_ask", lambda q: captured.append(q) or 0)
     monkeypatch.setattr(sys, "argv", ["aibrain-india", "ask", "-"])
-    monkeypatch.setattr(sys, "stdin", io.StringIO('validate "AIR 1973 SC 1461" $(id) `uname`'))
+    monkeypatch.setattr(sys, "stdin", io.StringIO('validate "(1973) 4 SCC 225" $(id) `uname`'))
 
     cli.main()
 
-    assert captured == ['validate "AIR 1973 SC 1461" $(id) `uname`']
+    assert captured == ['validate "(1973) 4 SCC 225" $(id) `uname`']
 
 
 def test_cli_ask_reads_stdin_when_no_query_args_and_non_tty(monkeypatch):
@@ -33,9 +33,9 @@ def test_cli_ask_preserves_positional_query_args(monkeypatch):
     captured = []
     monkeypatch.setattr(repl, "run_ask", lambda q: captured.append(q) or 0)
     monkeypatch.setattr(
-        sys, "argv", ["aibrain-india", "ask", "validate", "AIR", "1973", "SC", "1461"]
+        sys, "argv", ["aibrain-india", "ask", "validate", "(1973)", "4", "SCC", "225"]
     )
 
     cli.main()
 
-    assert captured == ["validate AIR 1973 SC 1461"]
+    assert captured == ["validate (1973) 4 SCC 225"]
